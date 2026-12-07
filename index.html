@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='5.1';
+window.TIKES_VERSION='5.2';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -94,7 +94,7 @@ const T={
   sove:'Sove done',chaje:'Chaje done',demoNote:'Senk atik demo deja la. Modifye yo nan Stock.',
   konfig:'Konfigirasyon',biz:'Non antrepriz',cur:'Lajan',resevwa:'Montan resevwa',monnaieRann:'Monnaie pou rann',ensif:'Montan an manke',resuAtann:'resu ap tann',voyeKounye:'Voye kounye a',chwaziKliyan:'Chwazi kliyan',sanKliyan:'Kliyan nan kach',
   initeDebaz:'Inite debaz',priInite:'Pri pa inite',mamit:'Mamit (non)',anGode:'= an gode',priMamit:'Pri mamit',sakAnMamit:'Sak = an mamit',sak:'Sak (non)',priSak:'Pri sak',kantiteDebaz:'Kantite an inite debaz',rantre:'Rantre stock',inite:'Inite',ajouteStock:'Ajoute nan stock',
-  mamitNanSak:'Mamit nan sak la',noteInite:'Chak liy: non inite a, kantite li vo nan inite anba a, epi pri li.',
+  mamitNanSak:'Mamit nan sak la',modifye:'Modifye',noteInite:'Chak liy: non inite a, kantite li vo nan inite anba a, epi pri li.',
   mèsi:'Mèsi !',vant:'Vant'
  },
  fr:{
@@ -112,7 +112,7 @@ const T={
   sove:'Sauvegarder',chaje:'Restaurer',demoNote:'Cinq articles de démonstration sont déjà là. Modifiez-les dans Stock.',
   konfig:'Réglages',biz:"Nom de l'entreprise",cur:'Monnaie',resevwa:'Montant reçu',monnaieRann:'Monnaie à rendre',ensif:'Montant insuffisant',resuAtann:'reçus en attente',voyeKounye:'Envoyer maintenant',chwaziKliyan:'Choisir le client',sanKliyan:'Client de passage',
   initeDebaz:'Unité de base',priInite:'Prix par unité',mamit:'Marmite (nom)',anGode:'= en unités de base',priMamit:'Prix marmite',sakAnMamit:'Sac = en marmites',sak:'Sac (nom)',priSak:'Prix sac',kantiteDebaz:'Quantité en unités de base',rantre:'Entrée de stock',inite:'Unité',ajouteStock:'Ajouter au stock',
-  mamitNanSak:'Marmites par sac',noteInite:"Chaque ligne : nom de l'unité, combien elle vaut de l'unité du dessous, puis son prix.",
+  mamitNanSak:'Marmites par sac',modifye:'Modifier',noteInite:"Chaque ligne : nom de l'unité, combien elle vaut de l'unité du dessous, puis son prix.",
   mèsi:'Merci !',vant:'Vente'
  }
 };
@@ -176,29 +176,35 @@ function viewVann(){
  <button class="btn alt" data-act="pay" data-mode="credit" ${state.cart.length?'':'disabled'}>${esc(t('souKredi'))}</button>
  </div>`;
 }
+function unitRowHtml(n,f,pr){return `<div class="urow"><input name="un" list="uniteLis" placeholder="mamit" value="${esc(n||'')}"><input name="uf" type="text" inputmode="decimal" placeholder="6" value="${esc(f||'')}"><input name="up" type="text" inputmode="decimal" placeholder="140" value="${esc(pr||'')}"><button type="button" class="qbtn" data-act="delunit" style="color:var(--red)">×</button></div>`;}
 function addUnitRow(n,f,pr){const c=document.getElementById('rows');if(!c)return;
- c.insertAdjacentHTML('beforeend',`<div class="urow"><input name="un" list="uniteLis" placeholder="mamit" value="${esc(n||'')}"><input name="uf" type="text" inputmode="decimal" placeholder="6" value="${esc(f||'')}"><input name="up" type="text" inputmode="decimal" placeholder="140" value="${esc(pr||'')}"><button type="button" class="qbtn" data-act="delunit" style="color:var(--red)">×</button></div>`);}
+ c.insertAdjacentHTML('beforeend',unitRowHtml(n,f,pr));}
 function viewStock(){
  const list=db.products.map(p=>`<div class="card"><div class="row">
    <div><div style="font-weight:650">${esc(p.name)}</div><div class="pstock">${esc(stockParts(p))}</div>
    <div class="pstock">${U(p).map(u=>esc(u.n)+': '+money(u.p)).join(' · ')}</div>
    ${p.stock<=0?`<span class="pill red">${esc(t('fini'))}</span>`:''}</div>
-   <div class="qty"><button class="qbtn" data-act="restock" data-id="${p.id}">+</button>
+   <div class="qty"><button class="qbtn" data-act="editprod" data-id="${p.id}" title="${esc(t('modifye'))}">✎</button><button class="qbtn" data-act="restock" data-id="${p.id}">+</button>
    <button class="qbtn" data-act="delp" data-id="${p.id}" style="color:var(--red)">×</button></div>
  </div></div>`).join('');
  return `<h2>${esc(t('stock'))}</h2>${list}
  <h2>${esc(t('ajoutePwodwi'))}</h2><div class="card">
-  <form data-form="product" data-list="uniteLis">
-   <datalist id="uniteLis"><option>gode</option><option>mamit</option><option>sak</option><option>liv</option><option>ons</option><option>gloss</option><option>demi gloss</option><option>coca</option><option>demi quart</option><option>quart</option><option>demi galon</option><option>galon</option><option>gallon</option><option>lit</option><option>kg</option><option>gram</option><option>boutèy</option><option>kès</option><option>pakè</option><option>douzèn</option></datalist>
-   <label>${esc(t('non'))}</label><input name="name" required placeholder="Diri">
-   <div class="two"><div><label>${esc(t('initeDebaz'))}</label><input name="u0n" value="gode" list="uniteLis" required></div>
-   <div><label>${esc(t('priInite'))}</label><input name="u0p" type="text" inputmode="decimal" required placeholder="25"></div></div>
+  <datalist id="uniteLis"><option>gode</option><option>mamit</option><option>sak</option><option>liv</option><option>ons</option><option>gloss</option><option>demi gloss</option><option>coca</option><option>demi quart</option><option>quart</option><option>demi galon</option><option>galon</option><option>gallon</option><option>lit</option><option>kg</option><option>gram</option><option>boutèy</option><option>kès</option><option>pakè</option><option>douzèn</option></datalist>
+  ${productForm(null)}</div>`;
+}
+function productForm(p){
+ const un=p?U(p):null;
+ const rows=un&&un.length>1?un.slice(1).map((u,i)=>unitRowHtml(u.n,r2(u.f/un[i].f),u.p)).join(''):'';
+ return `<form data-form="product"${p?' data-id="'+p.id+'"':''}>
+   <label>${esc(t('non'))}</label><input name="name" required placeholder="Diri" value="${p?esc(p.name):''}">
+   <div class="two"><div><label>${esc(t('initeDebaz'))}</label><input name="u0n" value="${esc(un?un[0].n:'gode')}" list="uniteLis" required></div>
+   <div><label>${esc(t('priInite'))}</label><input name="u0p" type="text" inputmode="decimal" required placeholder="25" value="${un?esc(numStr(un[0].p)):''}"></div></div>
    <div class="pstock" style="margin:8px 0 4px">${esc(t('noteInite'))}</div>
-   <div id="rows"></div>
+   <div id="rows">${rows}</div>
    <button type="button" class="btn ghost" data-act="addunit">+ ${esc(t('inite'))}</button>
-   <label>${esc(t('kantiteDebaz'))}</label><input name="stock" type="number" inputmode="numeric" min="0" step="1" value="0">
+   ${p?'':`<label>${esc(t('kantiteDebaz'))}</label><input name="stock" type="number" inputmode="numeric" min="0" step="1" value="0">`}
    <button class="btn primary" type="submit">${esc(t('anrejistre'))}</button>
-  </form></div>`;
+  </form>`;
 }
 function viewKliyan(){
  const tot=db.customers.reduce((s,c)=>s+(c.debt||0),0);
@@ -290,6 +296,12 @@ function renderSheet(){
     <label>${esc(t('kantite'))}</label><input name="qty" type="text" inputmode="decimal" value="1" required autofocus>
     <button class="btn primary" type="submit">${esc(t('ajouteStock'))}</button>
     <button class="btn ghost" type="button" data-act="closesheet">${esc(t('anile'))}</button></form></div></div>`;
+ } else if(m.type==='editprod'){
+  const p=db.products.find(x=>x.id===m.id);
+  if(!p){state.modal=null;render();return;}
+  el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
+   <h3>${esc(p.name)} · ${esc(t('modifye'))}</h3>
+   ${productForm(p)}</div></div>`;
  } else if(m.type==='receipt'){
   el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
    <h3>${esc(t('resu'))}</h3><div class="card" style="white-space:pre-wrap;font-size:14px">${esc(m.text)}</div>
@@ -343,6 +355,7 @@ document.addEventListener('click',e=>{
  if(a==='addunit'){addUnitRow('','','');return;}
  if(a==='delunit'){const r=b.closest('.urow');if(r)r.remove();return;}
  if(a==='restock'){state.modal={type:'restock',id:b.dataset.id};render();return;}
+ if(a==='editprod'){state.modal={type:'editprod',id:b.dataset.id};render();return;}
  if(a==='delp'){if(!confirm(t('efaseQ')))return;db.products=db.products.filter(x=>x.id!==b.dataset.id);save();render();return;}
  if(a==='paydebt'){state.modal={type:'paydebt',id:b.dataset.id};render();return;}
  if(a==='newcust'){state.modal={type:'customer'};render();return;}
@@ -395,7 +408,10 @@ document.addEventListener('submit',e=>{
    const ns=d.getAll('un'),fs2=d.getAll('uf'),ps=d.getAll('up');
    for(let i=0;i<ns.length;i++){const nm=(ns[i]||'').trim();const fac=parseNum(fs2[i]||'');const pr=parseNum(ps[i]||'');
      if(nm&&isFinite(fac)&&fac>1&&isFinite(pr)&&pr>0)units.push({n:nm,f:fac*units[units.length-1].f,p:pr});}
-   db.products.push({id:uid(),name:d.get('name').trim(),stock:+(d.get('stock')||0),units});save();render();return;}
+   const nm=d.get('name').trim();
+   if(f.dataset.id){const p=db.products.find(x=>x.id===f.dataset.id);
+     if(p){p.name=nm;p.units=units;save();render();return;}}
+   db.products.push({id:uid(),name:nm,stock:+(d.get('stock')||0),units});save();render();return;}
  if(f.dataset.form==='restock'){
    const p=db.products.find(x=>x.id===f.dataset.id);const us=U(p);const i=+(d.get('u')||0);const u=us[i];
    const q=Math.max(0,parseNum(d.get('qty')||'0'));
