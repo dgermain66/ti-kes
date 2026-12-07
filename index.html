@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ti Kès — kès jounal pou machann</title>
+<meta name="theme-color" content="#0f3d2e">
+<link rel="manifest" href="manifest.json">
+<meta name="description" content="Ti Kès : vant, stock ak dèt kliyan sou yon sèl telefòn. Pa bezwen entènèt.">
+<style>
+:root{--green:#0f3d2e;--green2:#14503c;--gold:#c9922d;--cream:#faf6ee;--card:#ffffff;--ink:#1b1b18;--muted:#7a7364;--line:#e6ddca;--red:#a83232}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);padding-bottom:calc(78px + env(safe-area-inset-bottom));font-size:16px}
+header{position:sticky;top:0;z-index:8;background:var(--green);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+header h1{font-size:18px;margin:0;letter-spacing:.4px;font-weight:700}
+header .sub{font-size:11px;color:#bcd8cb;margin-top:2px}
+.lang{border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:20px;padding:6px 12px;font-size:12px;font-weight:600}
+main{padding:14px 14px 8px;max-width:640px;margin:0 auto}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:18px 2px 8px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:78px;font-family:inherit;font-size:15px;color:var(--ink)}
+.prod:active{background:#f1ebdd}
+.prod[disabled]{opacity:.45}
+.pname{font-weight:650;line-height:1.2}
+.pprice{color:var(--green);font-weight:700;font-size:14px}
+.pstock{font-size:11px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cartline{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.cartline:last-child{border-bottom:0}
+.qty{display:flex;align-items:center;gap:10px}
+.qbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--cream);font-size:19px;line-height:1;color:var(--ink)}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:22px;font-weight:800;margin:10px 0 12px;color:var(--green)}
+.btn{display:block;width:100%;padding:15px;border-radius:12px;border:0;font-size:16px;font-weight:700;font-family:inherit;margin-top:8px}
+.btn.primary{background:var(--green);color:#fff}
+.btn.alt{background:var(--gold);color:#231a06}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.small{width:auto;display:inline-block;padding:9px 14px;font-size:14px;margin:0}
+.btn.danger{background:#f6e4e4;color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}
+.stat .k{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+.stat .v{font-size:21px;font-weight:800;color:var(--green);margin-top:4px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;padding:10px 4px 12px;font-family:inherit;font-size:11px;font-weight:650;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button span{font-size:19px;line-height:1}
+nav button.on{color:var(--green)}
+nav button.on span{transform:translateY(-1px)}
+.empty{color:var(--muted);font-size:14px;text-align:center;padding:18px 8px}
+input,select{width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+label{font-size:12px;color:var(--muted);display:block;margin:10px 0 5px;font-weight:600}
+.sheet{position:fixed;inset:0;z-index:20;background:#00000055;display:flex;align-items:flex-end}
+.sheet .inner{background:var(--cream);width:100%;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.urow{display:grid;grid-template-columns:1.15fr .65fr .85fr 30px;gap:6px;margin-bottom:7px;align-items:center}
+.urow input{margin:0;padding:8px 6px;font-size:15px}
+.qin{width:56px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:7px 2px;font-weight:700;background:#fff;font-size:15px}
+.sheet h3{margin:0 0 4px;font-size:18px}
+.pill{display:inline-block;background:#eae2cf;color:#5e5338;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700}
+.pill.red{background:#f6e4e4;color:var(--red)}
+.pill.green{background:#e0efe6;color:var(--green)}
+.sale{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sale:last-child{border-bottom:0}
+.sale .m{color:var(--muted);font-size:12px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
+a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:none!important}
+.banner{background:#eaf3ec;border:1px solid #cfe3d5;color:#14432f;border-radius:12px;padding:12px;font-size:14px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="shopName">Ti Kès</h1><div class="sub" id="dateSub"></div></div>
+  <button class="lang" data-act="lang" id="langBtn">KR</button>
+</header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="sheet"></div>
+<script>
+const KEY='tikes_v1';
+window.TIKES_VERSION='4.8';
+const T={
+ kr:{
+  vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
+  tapProd:'Peze yon pwodwi pou vann li',panye:'Panye',vid:'Panye a vid.',
+  total:'Total',peyeKach:'Peye kach',souKredi:'Sou kredi',anile:'Anile',
+  vannFet:'Vant anrejistre',resu:'Resu WhatsApp',femen:'Fèmen',
+  stockBa:'Stock ba',fini:'Fini',rete:'ki rete',
+  ajoutePwodwi:'Ajoute pwodwi',non:'Non',pri:'Pri',kantite:'Kantite',
+  anrejistre:'Anrejistre',efase:'Efase',efaseQ:'Efase atik sa a ?',
+  totalDet:'Total dèt',nouvoKliyan:'Nouvo kliyan',telefon:'Telefòn (opsyonèl)',
+  det:'Dèt',peye:'Peye',montan:'Montan',ok:'Konfime',
+  vantJodi:'Vant jodi a',kantiteVant:'Kantite vant',kach:'Lajan kach',
+  kredi:'Sou kredi',dènyeVant:'Dènye vant yo',paGen:'Pa gen anyen pou jodi a',
+  sove:'Sove done',chaje:'Chaje done',demoNote:'Senk atik demo deja la. Modifye yo nan Stock.',
+  konfig:'Konfigirasyon',biz:'Non antrepriz',cur:'Lajan',resevwa:'Montan resevwa',monnaieRann:'Monnaie pou rann',ensif:'Montan an manke',resuAtann:'resu ap tann',voyeKounye:'Voye kounye a',chwaziKliyan:'Chwazi kliyan',sanKliyan:'Kliyan nan kach',
+  initeDebaz:'Inite debaz',priInite:'Pri pa inite',mamit:'Mamit (non)',anGode:'= an gode',priMamit:'Pri mamit',sakAnMamit:'Sak = an mamit',sak:'Sak (non)',priSak:'Pri sak',kantiteDebaz:'Kantite an inite debaz',rantre:'Rantre stock',inite:'Inite',ajouteStock:'Ajoute nan stock',
+  mamitNanSak:'Mamit nan sak la',noteInite:'Chak liy: non inite a, kantite li vo nan inite anba a, epi pri li.',
+  mèsi:'Mèsi !',vant:'Vant'
+ },
+ fr:{
+  vann:'Vendre',stock:'Stock',kliyan:'Clients',jodi:"Aujourd'hui",
+  tapProd:'Touchez un produit pour le vendre',panye:'Panier',vid:'Panier vide.',
+  total:'Total',peyeKach:'Payé comptant',souKredi:'À crédit',anile:'Annuler',
+  vannFet:'Vente enregistrée',resu:'Reçu WhatsApp',femen:'Fermer',
+  stockBa:'Stock bas',fini:'Épuisé',rete:'restants',
+  ajoutePwodwi:'Ajouter un produit',non:'Nom',pri:'Prix',kantite:'Quantité',
+  anrejistre:'Enregistrer',efase:'Supprimer',efaseQ:'Supprimer cet article ?',
+  totalDet:'Total des dettes',nouvoKliyan:'Nouveau client',telefon:'Téléphone (optionnel)',
+  det:'Dette',peye:'Payer',montan:'Montant',ok:'Confirmer',
+  vantJodi:"Ventes du jour",kantiteVant:'Nombre de ventes',kach:'Comptant',
+  kredi:'Crédit',dènyeVant:'Dernières ventes',paGen:'Rien pour aujourd\'hui',
+  sove:'Sauvegarder',chaje:'Restaurer',demoNote:'Cinq articles de démonstration sont déjà là. Modifiez-les dans Stock.',
+  konfig:'Réglages',biz:"Nom de l'entreprise",cur:'Monnaie',resevwa:'Montant reçu',monnaieRann:'Monnaie à rendre',ensif:'Montant insuffisant',resuAtann:'reçus en attente',voyeKounye:'Envoyer maintenant',chwaziKliyan:'Choisir le client',sanKliyan:'Client de passage',
+  initeDebaz:'Unité de base',priInite:'Prix par unité',mamit:'Marmite (nom)',anGode:'= en unités de base',priMamit:'Prix marmite',sakAnMamit:'Sac = en marmites',sak:'Sac (nom)',priSak:'Prix sac',kantiteDebaz:'Quantité en unités de base',rantre:'Entrée de stock',inite:'Unité',ajouteStock:'Ajouter au stock',
+  mamitNanSak:'Marmites par sac',noteInite:"Chaque ligne : nom de l'unité, combien elle vaut de l'unité du dessous, puis son prix.",
+  mèsi:'Merci !',vant:'Vente'
+ }
+};
+let lang=localStorage.getItem('tikes_lang')||'kr';
+const t=k=>(T[lang]&&T[lang][k])||T.kr[k]||k;
+const uid=()=>Math.random().toString(36).slice(2,9);
+const nf=new Intl.NumberFormat('fr-FR');
+const r2=n=>Math.round((+n||0)*100)/100;
+const parseNum=s=>{const v=String(s==null?'':s).replace(/\s/g,'').replace(/,/g,'.');const n=parseFloat(v);return isFinite(n)?Math.round(n*100)/100:NaN;};
+const numStr=n=>{const v=r2(n);return (Math.abs(v%1)<0.005?String(Math.round(v)):v.toFixed(2).replace('.',','));};
+const money=n=>{const v=r2(n);const s=Math.abs(v%1)<0.005?nf.format(Math.round(v)):v.toFixed(2).replace('.',',');return s+' '+((db&&db.settings&&db.settings.cur)||'G');};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U=p=>(p.units&&p.units.length)?p.units:[{n:'inite',f:1,p:p.price||0}];
+function stockParts(p){let s=Math.max(0,+p.stock||0);const us=[...U(p)].sort((x,y)=>y.f-x.f);const out=[];for(const u of us){const q=Math.floor(s/u.f);if(q>0){out.push(q+' '+u.n);s-=q*u.f;}}return out.length?out.join(' · '):'0 '+U(p)[0].n;}
+function seed(){
+ return {settings:{shop:'Ti Kès',phone:'',cur:'G'},outbox:[],products:[
+   {id:uid(),name:'Diri',stock:120,units:[{n:'gode',f:1,p:25},{n:'mamit',f:6,p:140},{n:'sak',f:54,p:1200}]},
+   {id:uid(),name:'Lwil',stock:14,units:[{n:'boutèy',f:1,p:275},{n:'kès',f:12,p:3200}]},
+   {id:uid(),name:'Sik',stock:30,units:[{n:'liv',f:1,p:90},{n:'sak',f:25,p:2100}]},
+   {id:uid(),name:'Sabon',stock:40,units:[{n:'sabon',f:1,p:50},{n:'pakè',f:6,p:280}]},
+   {id:uid(),name:'Kafe',stock:9,units:[{n:'pakè',f:1,p:120},{n:'bwat',f:10,p:1100}]}
+ ],sales:[],customers:[]};
+}
+function loadDB(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.products){if(!r.settings)r.settings={shop:'Ti Kès',phone:'',cur:'G'};if(!r.outbox)r.outbox=[];r.products.forEach(p=>{if(!p.units||!p.units.length)p.units=[{n:'inite',f:1,p:p.price||0}];});return r;}}catch(e){}return seed();}
+let db=loadDB();
+function save(){localStorage.setItem(KEY,JSON.stringify(db));}
+let state={tab:'vann',cart:[],modal:null,lastSale:null};
+
+function render(){
+ document.getElementById('langBtn').textContent=lang==='kr'?'KR':'FR';
+ document.getElementById('shopName').textContent=(db.settings&&db.settings.shop)||'Ti Kès';
+ document.title=((db.settings&&db.settings.shop)||'Ti Kès')+' — kès jounal';
+ document.getElementById('dateSub').textContent=new Date().toLocaleDateString(lang==='kr'?'fr-FR':'fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ const app=document.getElementById('app');
+ const pend=db.outbox.filter(o=>o.status==='pending');
+ const bar=pend.length?`<div class="banner" style="margin-top:12px"><b>${pend.length} ${esc(t('resuAtann'))}</b><div style="margin-top:8px"><button class="btn small alt" data-act="flush">${esc(t('voyeKounye'))}</button></div></div>`:'';
+ app.innerHTML = bar + state.tab==='vann'?viewVann():state.tab==='stock'?viewStock():state.tab==='kliyan'?viewKliyan():viewJodi();
+ document.getElementById('nav').innerHTML=[['vann','🛒'],['stock','📦'],['kliyan','👥'],['jodi','📊']]
+   .map(([k,ic])=>`<button class="${state.tab===k?'on':''}" data-act="tab" data-tab="${k}"><span>${ic}</span>${esc(t(k))}</button>`).join('');
+ if(document.getElementById('rows')&&!document.getElementById('rows').children.length){addUnitRow('mamit','6','140');addUnitRow('sak','9','1200');}
+ renderSheet();
+}
+function viewVann(){
+ const prods=db.products.map(p=>{
+  const us=U(p);
+  return `<div class="card" style="padding:11px 12px">
+    <div class="row" style="align-items:flex-start">
+      <div><div style="font-weight:700">${esc(p.name)}</div><div class="pstock">${esc(stockParts(p))}</div></div>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:8px">${us.map((u,i)=>`<button class="btn ghost" data-act="add" data-id="${p.id}" data-u="${i}" ${p.stock<u.f?'disabled':''} style="flex:1;padding:7px 4px;font-size:13px;margin:0;line-height:1.25">${esc(u.n)}<br><b>${money(u.p)}</b></button>`).join('')}</div>
+   </div>`;}).join('');
+ const cart=state.cart.length?state.cart.map((c,i)=>`<div class="cartline">
+   <div><div style="font-weight:650">${esc(c.name)}${c.uname?' · '+esc(c.uname):''}</div><div class="pstock">${money(c.price)} / ${esc(c.uname||'')}</div></div>
+   <div class="qty"><button class="qbtn" data-act="dec" data-i="${i}">−</button><input class="qin" data-qi="${i}" type="text" inputmode="decimal" value="${numStr(c.qty)}"><button class="qbtn" data-act="inc" data-i="${i}">+</button></div>
+ </div>`).join(''):`<div class="empty">${esc(t('vid'))}</div>`;
+ const total=r2(state.cart.reduce((s,c)=>s+c.price*c.qty,0));
+ return `<h2>${esc(t('tapProd'))}</h2><div style="display:grid;gap:9px">${prods}</div>
+ <h2>${esc(t('panye'))}</h2><div class="card">${cart}
+ <div class="total"><span>${esc(t('total'))}</span><span id="tot">${money(total)}</span></div>
+ <button class="btn primary" data-act="pay" data-mode="cash" ${state.cart.length?'':'disabled'}>${esc(t('peyeKach'))}</button>
+ <button class="btn alt" data-act="pay" data-mode="credit" ${state.cart.length?'':'disabled'}>${esc(t('souKredi'))}</button>
+ </div>`;
+}
+function addUnitRow(n,f,pr){const c=document.getElementById('rows');if(!c)return;
+ c.insertAdjacentHTML('beforeend',`<div class="urow"><input name="un" list="uniteLis" placeholder="mamit" value="${esc(n||'')}"><input name="uf" type="text" inputmode="decimal" placeholder="6" value="${esc(f||'')}"><input name="up" type="text" inputmode="decimal" placeholder="140" value="${esc(pr||'')}"><button type="button" class="qbtn" data-act="delunit" style="color:var(--red)">×</button></div>`);}
+function viewStock(){
+ const list=db.products.map(p=>`<div class="card"><div class="row">
+   <div><div style="font-weight:650">${esc(p.name)}</div><div class="pstock">${esc(stockParts(p))}</div>
+   <div class="pstock">${U(p).map(u=>esc(u.n)+': '+money(u.p)).join(' · ')}</div>
+   ${p.stock<=0?`<span class="pill red">${esc(t('fini'))}</span>`:''}</div>
+   <div class="qty"><button class="qbtn" data-act="restock" data-id="${p.id}">+</button>
+   <button class="qbtn" data-act="delp" data-id="${p.id}" style="color:var(--red)">×</button></div>
+ </div></div>`).join('');
+ return `<h2>${esc(t('stock'))}</h2>${list}
+ <h2>${esc(t('ajoutePwodwi'))}</h2><div class="card">
+  <form data-form="product" data-list="uniteLis">
+   <datalist id="uniteLis"><option>gode</option><option>mamit</option><option>sak</option><option>liv</option><option>ons</option><option>gloss</option><option>demi gloss</option><option>coca</option><option>demi quart</option><option>quart</option><option>demi galon</option><option>galon</option><option>gallon</option><option>lit</option><option>kg</option><option>gram</option><option>boutèy</option><option>kès</option><option>pakè</option><option>douzèn</option></datalist>
+   <label>${esc(t('non'))}</label><input name="name" required placeholder="Diri">
+   <div class="two"><div><label>${esc(t('initeDebaz'))}</label><input name="u0n" value="gode" list="uniteLis" required></div>
+   <div><label>${esc(t('priInite'))}</label><input name="u0p" type="text" inputmode="decimal" required placeholder="25"></div></div>
+   <div class="pstock" style="margin:8px 0 4px">${esc(t('noteInite'))}</div>
+   <div id="rows"></div>
+   <button type="button" class="btn ghost" data-act="addunit">+ ${esc(t('inite'))}</button>
+   <label>${esc(t('kantiteDebaz'))}</label><input name="stock" type="number" inputmode="numeric" min="0" step="1" value="0">
+   <button class="btn primary" type="submit">${esc(t('anrejistre'))}</button>
+  </form></div>`;
+}
+function viewKliyan(){
+ const tot=db.customers.reduce((s,c)=>s+(c.debt||0),0);
+ const list=db.customers.length?db.customers.map(c=>`<div class="card"><div class="row">
+   <div><div style="font-weight:650">${esc(c.name)}</div><div class="pstock">${esc(c.phone||'')}</div></div>
+   <div style="text-align:right"><div style="font-weight:800;color:${c.debt>0?'var(--red)':'var(--green)'}">${money(c.debt||0)}</div>
+   ${c.debt>0?`<button class="btn small ghost" data-act="paydebt" data-id="${c.id}">${esc(t('peye'))}</button>`:''}</div>
+ </div></div>`).join(''):`<div class="empty">${esc(t('nouvoKliyan'))}</div>`;
+ return `<h2>${esc(t('kliyan'))} · ${esc(t('totalDet'))} ${money(tot)}</h2>${list}
+ <div class="card"><form data-form="customer">
+  <label>${esc(t('nouvoKliyan'))}</label><input name="name" required placeholder="Mari Kety">
+  <label>${esc(t('telefon'))}</label><input name="phone" type="tel" placeholder="+509 ...">
+  <button class="btn primary" type="submit">${esc(t('anrejistre'))}</button></form></div>`;
+}
+function viewJodi(){
+ const s=new Date();s.setHours(0,0,0,0);
+ const today=db.sales.filter(x=>x.ts>=s.getTime());
+ const cash=today.filter(x=>x.mode==='cash').reduce((a,b)=>a+b.total,0);
+ const cred=today.filter(x=>x.mode==='credit').reduce((a,b)=>a+b.total,0);
+ const list=db.sales.slice(-8).reverse().map(x=>`<div class="sale"><div class="row">
+   <div><b>${money(x.total)}</b> <span class="pill ${x.mode==='credit'?'red':'green'}">${esc(t(x.mode==='credit'?'kredi':'kach'))}</span></div>
+   <div class="m">${new Date(x.ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div></div>
+   <div class="m">${x.items.map(i=>i.qty+'× '+esc(i.name)).join(', ')}${x.cust?' · '+esc(x.cust):''}</div></div>`).join('')||`<div class="empty">${esc(t('paGen'))}</div>`;
+ const banner=state.lastSale?`<div class="banner"><b>${esc(t('vannFet'))}</b> — ${money(state.lastSale.total)}
+   <div style="margin-top:8px"><button class="btn small alt" data-act="receipt">${esc(t('resu'))}</button></div></div>`:'';
+ return `${banner}
+ <div class="two"><div class="stat"><div class="k">${esc(t('vantJodi'))}</div><div class="v">${money(cash+cred)}</div></div>
+ <div class="stat"><div class="k">${esc(t('kantiteVant'))}</div><div class="v">${today.length}</div></div>
+ <div class="stat"><div class="k">${esc(t('kach'))}</div><div class="v">${money(cash)}</div></div>
+ <div class="stat"><div class="k">${esc(t('kredi'))}</div><div class="v">${money(cred)}</div></div></div>
+ <h2>${esc(t('dènyeVant'))}</h2><div class="card">${list}</div>
+ <h2>${esc(t('konfig'))}</h2><div class="card"><form data-form="settings">
+  <label>${esc(t('biz'))}</label><input name="shop" required value="${esc(db.settings.shop||'')}">
+  <div class="two"><div><label>${esc(t('telefon'))}</label><input name="phone" type="tel" value="${esc(db.settings.phone||'')}"></div>
+  <div><label>${esc(t('cur'))}</label><input name="cur" maxlength="4" value="${esc(db.settings.cur||'G')}"></div></div>
+  <button class="btn primary" type="submit">${esc(t('anrejistre'))}</button></form></div>
+ <div class="two"><button class="btn ghost" data-act="backup">${esc(t('sove'))}</button>
+  <button class="btn ghost" data-act="restore">${esc(t('chaje'))}</button></div>
+ <div class="note">${esc(t('demoNote'))}</div>`;
+}
+function renderSheet(){
+ const el=document.getElementById('sheet');
+ if(!state.modal){el.innerHTML='';return;}
+ const m=state.modal;
+ if(m.type==='customer'){
+  el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
+   <h3>${esc(t('nouvoKliyan'))}</h3>
+   <form data-form="newcust"><label>${esc(t('non'))}</label><input name="name" required autofocus>
+   <label>${esc(t('telefon'))}</label><input name="phone" type="tel">
+   <button class="btn primary" type="submit">${esc(t('anrejistre'))}</button>
+   <button class="btn ghost" type="button" data-act="closesheet">${esc(t('anile'))}</button></form></div></div>`;
+ } else if(m.type==='pay'){
+  const tot=r2(state.cart.reduce((s,c)=>s+c.price*c.qty,0));
+  el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
+   <h3>${esc(t('peyeKach'))}</h3>
+   <div class="row" style="margin:4px 0 10px"><span class="pstock">${esc(t('total'))}</span><b style="font-size:22px;color:var(--green)">${money(tot)}</b></div>
+   <form data-form="pay" data-total="${tot}">
+    <label>${esc(t('resevwa'))}</label>
+    <input name="received" type="text" inputmode="decimal" required autofocus value="${numStr(tot)}">
+    <label style="margin-top:4px">${esc(t('monnaieRann'))}</label>
+    <div class="card" style="margin-top:0"><div class="row"><span id="chg" style="font-size:24px;font-weight:800;color:var(--green)">${money(0)}</span></div></div>
+    <button class="btn primary" type="submit">${esc(t('ok'))}</button>
+    <button class="btn ghost" type="button" data-act="closesheet">${esc(t('anile'))}</button>
+   </form></div></div>`;
+ } else if(m.type==='pick'){
+  const opts=db.customers.map(c=>`<button class="btn ghost" data-act="picked" data-id="${c.id}">${esc(c.name)} — ${money(c.debt||0)}</button>`).join('');
+  el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
+   <h3>${esc(t('chwaziKliyan'))}</h3>${opts||''}
+   <button class="btn primary" data-act="newcust">${esc(t('nouvoKliyan'))}</button>
+   <button class="btn ghost" data-act="picked" data-id="">${esc(t('sanKliyan'))}</button>
+   <button class="btn ghost" data-act="closesheet">${esc(t('anile'))}</button></div></div>`;
+ } else if(m.type==='paydebt'){
+  const c=db.customers.find(x=>x.id===m.id);
+  el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
+   <h3>${esc(c.name)} — ${esc(t('det'))} ${money(c.debt||0)}</h3>
+   <form data-form="paydebt" data-id="${c.id}"><label>${esc(t('montan'))}</label>
+   <input name="amount" type="text" inputmode="decimal" required value="${numStr(c.debt||0)}">
+   <button class="btn primary" type="submit">${esc(t('ok'))}</button>
+   <button class="btn ghost" type="button" data-act="closesheet">${esc(t('anile'))}</button></form></div></div>`;
+ } else if(m.type==='restock'){
+  const p=db.products.find(x=>x.id===m.id);const us=U(p);
+  el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
+   <h3>${esc(p.name)}</h3><div class="pstock" style="margin-bottom:10px">${esc(t('stock'))} : ${esc(stockParts(p))}</div>
+   <form data-form="restock" data-id="${p.id}">
+    <label>${esc(t('inite'))}</label>
+    <select name="u">${us.map((u,i)=>`<option value="${i}">${esc(u.n)}</option>`).join('')}</select>
+    <div id="sakbox" style="display:none"><label>${esc(t('mamitNanSak'))}</label>
+    <input name="sms" type="number" inputmode="numeric" min="2" step="1" value="${us.length>2?Math.round(us[2].f/us[1].f):9}"></div>
+    <label>${esc(t('kantite'))}</label><input name="qty" type="text" inputmode="decimal" value="1" required autofocus>
+    <button class="btn primary" type="submit">${esc(t('ajouteStock'))}</button>
+    <button class="btn ghost" type="button" data-act="closesheet">${esc(t('anile'))}</button></form></div></div>`;
+ } else if(m.type==='receipt'){
+  el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
+   <h3>${esc(t('resu'))}</h3><div class="card" style="white-space:pre-wrap;font-size:14px">${esc(m.text)}</div>
+   <button class="btn primary" data-act="sendwa">WhatsApp</button>
+   <button class="btn ghost" data-act="closesheet">${esc(t('femen'))}</button></div></div>`;
+ }
+}
+function receiptText(sale){
+ const lines=[(db.settings.shop||'Ti Kès')+' — '+new Date(sale.ts).toLocaleDateString('fr-FR')];
+ if(db.settings.phone)lines.push(db.settings.phone);
+ lines.push('');
+ sale.items.forEach(i=>lines.push(i.qty+' × '+i.name+(i.uname?' ('+i.uname+')':'')+' = '+money(i.price*i.qty)));
+ lines.push('','Total : '+money(sale.total));
+ if(sale.mode==='credit')lines.push('À crédit'+(sale.cust?' — '+sale.cust:''));
+ else if(sale.received){lines.push('Reçu : '+money(sale.received));lines.push('Monnaie : '+money(sale.change||0));}
+ lines.push('',t('mèsi'));
+ return lines.join('\n');
+}
+function sendReceipt(text){
+ const rec={id:uid(),ts:Date.now(),text,status:'pending'};
+ if(navigator.onLine!==false){rec.status='sent';window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
+ db.outbox.push(rec);save();
+}
+function pay(mode){
+ if(!state.cart.length)return;
+ if(mode==='credit'){state.modal={type:'pick'};render();return;}
+ state.modal={type:'pay'};render();
+}
+function finishSale(mode,cust,received){
+ const items=state.cart.map(c=>({name:c.name,uname:c.uname||'',price:c.price,qty:c.qty,pid:c.pid,factor:c.factor||1}));
+ const total=r2(items.reduce((s,i)=>s+i.price*i.qty,0));
+ items.forEach(i=>{const p=db.products.find(x=>x.id===i.pid);if(p)p.stock=Math.max(0,p.stock-(i.factor||1)*i.qty);});
+ if(mode==='credit'&&cust){const c=db.customers.find(x=>x.id===cust);if(c){c.debt=(c.debt||0)+total;}}
+ const sale={id:uid(),ts:Date.now(),items,total,mode,received:r2(received||0),change:received?r2(received-total):0,cust:cust?((db.customers.find(x=>x.id===cust)||{}).name||''):''};
+ db.sales.push(sale);save();
+ state.cart=[];state.lastSale=sale;state.modal=null;state.tab='jodi';render();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const a=b.dataset.act;
+ if(a==='closesheet'){if(b.classList.contains('sheet')&&e.target.closest('.inner'))return;state.modal=null;render();return;}
+ if(a==='tab'){state.tab=b.dataset.tab;location.hash=state.tab;render();return;}
+ if(a==='lang'){lang=lang==='kr'?'fr':'kr';localStorage.setItem('tikes_lang',lang);render();return;}
+ if(a==='add'){const p=db.products.find(x=>x.id===b.dataset.id);if(!p)return;
+   const ui=+(b.dataset.u||0),u=U(p)[ui];if(!u||p.stock<u.f)return;
+   const c=state.cart.find(x=>x.pid===p.id&&x.uidx===ui);
+   if(c)c.qty++;else state.cart.push({pid:p.id,uidx:ui,name:p.name,uname:u.n,price:u.p,factor:u.f,qty:1});render();return;}
+ if(a==='inc'||a==='dec'){const i=+b.dataset.i;const c=state.cart[i];if(!c)return;
+   c.qty=r2(c.qty+(a==='inc'?1:-1));if(c.qty<=0)state.cart.splice(i,1);render();return;}
+ if(a==='pay'){pay(b.dataset.mode);return;}
+ if(a==='addunit'){addUnitRow('','','');return;}
+ if(a==='delunit'){const r=b.closest('.urow');if(r)r.remove();return;}
+ if(a==='restock'){state.modal={type:'restock',id:b.dataset.id};render();return;}
+ if(a==='delp'){if(!confirm(t('efaseQ')))return;db.products=db.products.filter(x=>x.id!==b.dataset.id);save();render();return;}
+ if(a==='paydebt'){state.modal={type:'paydebt',id:b.dataset.id};render();return;}
+ if(a==='newcust'){state.modal={type:'customer'};render();return;}
+ if(a==='picked'){const id=b.dataset.id;state.modal=null;finishSale('credit',id);return;}
+ if(a==='receipt'){if(!state.lastSale)return;const txt=receiptText(state.lastSale);state.modal={type:'receipt',text:txt};render();return;}
+ if(a==='sendwa'){sendReceipt(state.modal.text);state.modal=null;render();return;}
+ if(a==='flush'){const q=db.outbox.find(o=>o.status==='pending');if(!q)return;window.open('https://wa.me/?text='+encodeURIComponent(q.text),'_blank');q.status='sent';save();render();return;}
+ if(a==='backup'){const blob=new Blob([JSON.stringify(db)],{type:'application/json'});const u=URL.createObjectURL(blob);
+   const l=document.createElement('a');l.href=u;l.download='ti-kes-'+new Date().toISOString().slice(0,10)+'.json';l.click();URL.revokeObjectURL(u);return;}
+ if(a==='restore'){const inp=document.createElement('input');inp.type='file';inp.accept='application/json';
+   inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();
+     r.onload=()=>{try{const d=JSON.parse(r.result);if(d&&d.products){db=d;save();render();}}catch(err){alert('Fichier invalide');}};r.readAsText(f);};
+   inp.click();return;}
+});
+document.addEventListener('input',e=>{
+ const f=e.target.form;if(!f||!f.dataset.total)return;
+ const tot=+f.dataset.total;const v=parseNum(e.target.value);if(!isFinite(v))return;const c=r2(v-tot);
+ const el=document.getElementById('chg');if(!el)return;
+ el.textContent=(c<0?'− ':'')+money(Math.abs(c));
+ el.style.color=c<0?'var(--red)':'var(--green)';
+});
+document.addEventListener('input',e=>{
+ if(e.target.classList&&e.target.classList.contains('qin')){
+  const i=+e.target.dataset.qi;const c=state.cart[i];if(!c)return;
+  const v=parseNum(e.target.value);c.qty=isFinite(v)&&v>0?v:0;
+  const tt=document.getElementById('tot');if(tt)tt.textContent=money(r2(state.cart.reduce((s,x)=>s+x.price*x.qty,0)));
+ }
+});
+document.addEventListener('change',e=>{
+ const su=e.target;if(!su||su.name!=='u')return;
+ const fm=su.closest('form[data-form="restock"]');if(!fm)return;
+ const box=document.getElementById('sakbox');if(!box)return;
+ box.style.display=(+su.value>=2)?'block':'none';});
+document.addEventListener('submit',e=>{
+ const f=e.target;if(!f.dataset.form)return;e.preventDefault();
+ const d=new FormData(f);
+ if(f.dataset.form==='pay'){
+   const tot=+f.dataset.total;const rec=parseNum(d.get('received'));
+   if(!isFinite(rec)||rec<tot){alert(t('ensif'));return;}
+   state.modal=null;finishSale('cash',null,rec);return;}
+ if(f.dataset.form==='settings'){
+   db.settings={shop:(d.get('shop')||'Ti Kès').trim()||'Ti Kès',phone:(d.get('phone')||'').trim(),cur:(d.get('cur')||'G').trim()||'G'};save();render();return;}
+ if(f.dataset.form==='product'){
+   const p0=parseNum(d.get('u0p'));if(!isFinite(p0)||p0<0){alert(t('pri'));return;}
+   const units=[{n:(d.get('u0n')||'inite').trim()||'inite',f:1,p:p0}];
+   const ns=d.getAll('un'),fs2=d.getAll('uf'),ps=d.getAll('up');
+   for(let i=0;i<ns.length;i++){const nm=(ns[i]||'').trim();const fac=parseNum(fs2[i]||'');const pr=parseNum(ps[i]||'');
+     if(nm&&isFinite(fac)&&fac>1&&isFinite(pr)&&pr>0)units.push({n:nm,f:fac*units[units.length-1].f,p:pr});}
+   db.products.push({id:uid(),name:d.get('name').trim(),stock:+(d.get('stock')||0),units});save();render();return;}
+ if(f.dataset.form==='restock'){
+   const p=db.products.find(x=>x.id===f.dataset.id);const us=U(p);const i=+(d.get('u')||0);const u=us[i];
+   const q=Math.max(0,parseNum(d.get('qty')||'0'));
+   let fac=u?u.f:1;
+   if(i===us.length-1&&us.length>1&&/sak/i.test(u.n)){const sms=Math.max(2,Math.round(+(d.get('sms')||0)||9));fac=sms*us[1].f;}
+   if(p&&u&&q>0){p.stock=(+p.stock||0)+q*fac;save();}
+   state.modal=null;render();return;}
+ if(f.dataset.form==='customer'){
+   db.customers.push({id:uid(),name:d.get('name').trim(),phone:(d.get('phone')||'').trim(),debt:0});save();render();return;}
+ if(f.dataset.form==='newcust'){
+   const id=uid();db.customers.push({id, name:d.get('name').trim(),phone:(d.get('phone')||'').trim(),debt:0});save();
+   state.modal=null;finishSale('credit',id);return;}
+ if(f.dataset.form==='paydebt'){
+   const c=db.customers.find(x=>x.id===f.dataset.id);const amt=parseNum(d.get('amount'));
+   if(c&&isFinite(amt)&&amt>0){c.debt=r2(Math.max(0,(c.debt||0)-amt));save();}
+   state.modal=null;render();return;}
+});
+function autoFlush(){
+ if(document.visibilityState!=='visible')return;
+ const q=db.outbox.find(o=>o.status==='pending');if(!q)return;
+ try{const w=window.open('https://wa.me/?text='+encodeURIComponent(q.text),'_blank');if(w){q.status='sent';save();render();}}catch(e){}
+}
+window.addEventListener('online',()=>{if(db.outbox.some(o=>o.status==='pending')){render();autoFlush();}});
+const _keep=new Set(['HEADER','MAIN','NAV','SCRIPT','STYLE','NOSCRIPT','LINK','META','DIV','TEMPLATE']);
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.parentNode!==document.body)continue;if(n.id==='sheet')continue;const t=n.tagName;if(t==='DIV'||t==='IFRAME'||t==='A'||t.indexOf('-')>0){n.remove();}}}).observe(document.body,{childList:true});
+const hh=(location.hash||'').replace('#','');if(['vann','stock','kliyan','jodi'].indexOf(hh)>=0)state.tab=hh;
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!window.__swR){window.__swR=1;location.reload();}});}
+render();
+</script>
+</body>
+</html>
