@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='4.9';
+window.TIKES_VERSION='5.0';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -126,7 +126,7 @@ const numStr=n=>{const v=r2(n);return (Math.abs(v%1)<0.005?String(Math.round(v))
 const money=n=>{const v=r2(n);const s=Math.abs(v%1)<0.005?nf.format(Math.round(v)):v.toFixed(2).replace('.',',');return s+' '+((db&&db.settings&&db.settings.cur)||'G');};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const U=p=>(p.units&&p.units.length)?p.units:[{n:'inite',f:1,p:p.price||0}];
-function stockParts(p){let s=Math.max(0,+p.stock||0);const us=[...U(p)].sort((x,y)=>y.f-x.f);const out=[];for(const u of us){const q=Math.floor(s/u.f);if(q>0){out.push(q+' '+u.n);s-=q*u.f;}}if(s>0.000001)out.push(numStr(r2(s))+' '+U(p)[0].n);return out.length?out.join(' · '):'0 '+U(p)[0].n;}
+function stockParts(p){let s=Math.max(0,+p.stock||0);const us=[...U(p)].sort((x,y)=>y.f-x.f);const out=[];for(let i=0;i<us.length;i++){const u=us[i];if(i===us.length-1){if(s>0.000001)out.push(numStr(r2(s))+' '+u.n);s=0;break;}const q=Math.floor(s/u.f+1e-9);if(q>0){out.push(q+' '+u.n);s-=q*u.f;}}return out.length?out.join(' · '):'0 '+U(p)[0].n;}
 function seed(){
  return {settings:{shop:'Ti Kès',phone:'',cur:'G'},outbox:[],products:[
    {id:uid(),name:'Diri',stock:120,units:[{n:'gode',f:1,p:25},{n:'mamit',f:6,p:140},{n:'sak',f:54,p:1200}]},
@@ -221,7 +221,7 @@ function viewJodi(){
  const list=db.sales.slice(-8).reverse().map(x=>`<div class="sale"><div class="row">
    <div><b>${money(x.total)}</b> <span class="pill ${x.mode==='credit'?'red':'green'}">${esc(t(x.mode==='credit'?'kredi':'kach'))}</span></div>
    <div class="m">${new Date(x.ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div></div>
-   <div class="m">${x.items.map(i=>i.qty+'× '+esc(i.name)).join(', ')}${x.cust?' · '+esc(x.cust):''}</div></div>`).join('')||`<div class="empty">${esc(t('paGen'))}</div>`;
+   <div class="m">${x.items.map(i=>numStr(i.qty)+'× '+esc(i.name)).join(', ')}${x.cust?' · '+esc(x.cust):''}</div></div>`).join('')||`<div class="empty">${esc(t('paGen'))}</div>`;
  const banner=state.lastSale?`<div class="banner"><b>${esc(t('vannFet'))}</b> — ${money(state.lastSale.total)}
    <div style="margin-top:8px"><button class="btn small alt" data-act="receipt">${esc(t('resu'))}</button></div></div>`:'';
  return `${banner}
@@ -301,7 +301,7 @@ function receiptText(sale){
  const lines=[(db.settings.shop||'Ti Kès')+' — '+new Date(sale.ts).toLocaleDateString('fr-FR')];
  if(db.settings.phone)lines.push(db.settings.phone);
  lines.push('');
- sale.items.forEach(i=>lines.push(i.qty+' × '+i.name+(i.uname?' ('+i.uname+')':'')+' = '+money(i.price*i.qty)));
+ sale.items.forEach(i=>lines.push(numStr(i.qty)+' × '+i.name+(i.uname?' ('+i.uname+')':'')+' = '+money(i.price*i.qty)));
  lines.push('','Total : '+money(sale.total));
  if(sale.mode==='credit')lines.push('À crédit'+(sale.cust?' — '+sale.cust:''));
  else if(sale.received){lines.push('Reçu : '+money(sale.received));lines.push('Monnaie : '+money(sale.change||0));}
