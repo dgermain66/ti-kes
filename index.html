@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='4.8';
+window.TIKES_VERSION='4.9';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -126,7 +126,7 @@ const numStr=n=>{const v=r2(n);return (Math.abs(v%1)<0.005?String(Math.round(v))
 const money=n=>{const v=r2(n);const s=Math.abs(v%1)<0.005?nf.format(Math.round(v)):v.toFixed(2).replace('.',',');return s+' '+((db&&db.settings&&db.settings.cur)||'G');};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const U=p=>(p.units&&p.units.length)?p.units:[{n:'inite',f:1,p:p.price||0}];
-function stockParts(p){let s=Math.max(0,+p.stock||0);const us=[...U(p)].sort((x,y)=>y.f-x.f);const out=[];for(const u of us){const q=Math.floor(s/u.f);if(q>0){out.push(q+' '+u.n);s-=q*u.f;}}return out.length?out.join(' · '):'0 '+U(p)[0].n;}
+function stockParts(p){let s=Math.max(0,+p.stock||0);const us=[...U(p)].sort((x,y)=>y.f-x.f);const out=[];for(const u of us){const q=Math.floor(s/u.f);if(q>0){out.push(q+' '+u.n);s-=q*u.f;}}if(s>0.000001)out.push(numStr(r2(s))+' '+U(p)[0].n);return out.length?out.join(' · '):'0 '+U(p)[0].n;}
 function seed(){
  return {settings:{shop:'Ti Kès',phone:'',cur:'G'},outbox:[],products:[
    {id:uid(),name:'Diri',stock:120,units:[{n:'gode',f:1,p:25},{n:'mamit',f:6,p:140},{n:'sak',f:54,p:1200}]},
@@ -152,7 +152,7 @@ function render(){
  app.innerHTML = bar + state.tab==='vann'?viewVann():state.tab==='stock'?viewStock():state.tab==='kliyan'?viewKliyan():viewJodi();
  document.getElementById('nav').innerHTML=[['vann','🛒'],['stock','📦'],['kliyan','👥'],['jodi','📊']]
    .map(([k,ic])=>`<button class="${state.tab===k?'on':''}" data-act="tab" data-tab="${k}"><span>${ic}</span>${esc(t(k))}</button>`).join('');
- if(document.getElementById('rows')&&!document.getElementById('rows').children.length){addUnitRow('mamit','6','140');addUnitRow('sak','9','1200');}
+ if(document.getElementById('rows')&&!document.getElementById('rows').children.length){addUnitRow('','','');}
  renderSheet();
 }
 function viewVann(){
