@@ -1,0 +1,9 @@
+{
+ "name": "Ti Kès — kès jounal",
+ "short_name": "Ti Kès",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#faf6ee",
+ "theme_color": "#0f3d2e",
+ "lang": "fr"
+}
