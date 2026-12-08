@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='6.0';
+window.TIKES_VERSION='6.1';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -95,7 +95,7 @@ const T={
   konfig:'Konfigirasyon',biz:'Non antrepriz',cur:'Lajan',resevwa:'Montan resevwa',monnaieRann:'Monnaie pou rann',ensif:'Montan an manke',resuAtann:'resu ap tann',voyeKounye:'Voye kounye a',chwaziKliyan:'Chwazi kliyan',sanKliyan:'Kliyan nan kach',
   initeDebaz:'Inite debaz',priInite:'Pri pa inite',mamit:'Mamit (non)',anGode:'= an gode',priMamit:'Pri mamit',sakAnMamit:'Sak = an mamit',sak:'Sak (non)',priSak:'Pri sak',kantiteDebaz:'Kantite an inite debaz',rantre:'Rantre stock',inite:'Inite',ajouteStock:'Ajoute nan stock',
   mamitNanSak:'Mamit nan sak la',modifye:'Modifye',noteInite:'Chak liy: non inite a, kantite li vo nan inite anba a, epi pri li.',
-  ajoutePanye:'Ajoute nan panye',cheche:'Chèche yon pwodwi…',chwaziInite:'Chwazi inite a',aRachete:'Atik pou rachte',mouvman:'Mouvman stock',fichieEnvalid:'Fichie a pa bon oswa li pa yon sovgad Ti Kès.',doneChaje:'Done yo chaje. Tout done yo ranplase.',noteChaje:'Chaje done ranplase tout done ki deja nan telefòn lan.',sovgad:'Sovgad',sovgadOto:'Sovgad otomatik',sovgadOtoNòt:'Yon sovgad kreye chak 6 èdtan ak anvan chak restorasyon. Dis dènye yo kenbe.',retabli:'Retabli',retabliQ:'Ranplase tout done yo ak sovgad sa a ?',pemanDet:'Peman dèt',pemanFet:'Peman anrejistre',dètRest:'Rès dèt',atik:'atik',vantP:'vant',okPaye:'Peye',depase:'Kantite sa a depase sa ki nan stock la. Peze ankò pou kontinye.',kontinye:'Kontinye kanmenm',chwaziKantite:'Mete kantite ou vle vann',
+  ajoutePanye:'Ajoute nan panye',cheche:'Chèche yon pwodwi…',chwaziInite:'Chwazi inite a',aRachete:'Atik pou rachte',mouvman:'Mouvman stock',fichieEnvalid:'Fichie a pa bon oswa li pa yon sovgad Ti Kès.',doneChaje:'Done yo chaje. Tout done yo ranplase.',noteChaje:'Chaje done ranplase tout done ki deja nan telefòn lan.',sovgad:'Sovgad',lajanAntre:'Lajan antre',noteJodi:'Vant sou kredi konte kòm vant, men se pa lajan ki antre. Lajan antre = vant kach + peman dèt.',sovgadOto:'Sovgad otomatik',sovgadOtoNòt:'Yon sovgad kreye chak 6 èdtan ak anvan chak restorasyon. Dis dènye yo kenbe.',retabli:'Retabli',retabliQ:'Ranplase tout done yo ak sovgad sa a ?',pemanDet:'Peman dèt',pemanFet:'Peman anrejistre',dètRest:'Rès dèt',atik:'atik',vantP:'vant',okPaye:'Peye',depase:'Kantite sa a depase sa ki nan stock la. Peze ankò pou kontinye.',kontinye:'Kontinye kanmenm',chwaziKantite:'Mete kantite ou vle vann',
   mèsi:'Mèsi !',vant:'Vant'
  },
  fr:{
@@ -114,7 +114,7 @@ const T={
   konfig:'Réglages',biz:"Nom de l'entreprise",cur:'Monnaie',resevwa:'Montant reçu',monnaieRann:'Monnaie à rendre',ensif:'Montant insuffisant',resuAtann:'reçus en attente',voyeKounye:'Envoyer maintenant',chwaziKliyan:'Choisir le client',sanKliyan:'Client de passage',
   initeDebaz:'Unité de base',priInite:'Prix par unité',mamit:'Marmite (nom)',anGode:'= en unités de base',priMamit:'Prix marmite',sakAnMamit:'Sac = en marmites',sak:'Sac (nom)',priSak:'Prix sac',kantiteDebaz:'Quantité en unités de base',rantre:'Entrée de stock',inite:'Unité',ajouteStock:'Ajouter au stock',
   mamitNanSak:'Marmites par sac',modifye:'Modifier',noteInite:"Chaque ligne : nom de l'unité, combien elle vaut de l'unité du dessous, puis son prix.",
-  ajoutePanye:'Ajouter au panier',cheche:'Rechercher un produit…',chwaziInite:"Choisissez l'unité",aRachete:'Articles à racheter',mouvman:'Mouvements de stock',fichieEnvalid:"Fichier invalide ou ce n'est pas une sauvegarde Ti Kès.",doneChaje:'Données restaurées. Toutes les données ont été remplacées.',noteChaje:'Restaurer remplace toutes les données déjà présentes sur le téléphone.',sovgad:'Sauvegardes',sovgadOto:'Sauvegardes automatiques',sovgadOtoNòt:'Une sauvegarde est créée toutes les 6 heures et avant chaque restauration. Les dix dernières sont conservées.',retabli:'Restaurer',retabliQ:'Remplacer toutes les données par cette sauvegarde ?',pemanDet:'Paiements de dettes',pemanFet:'Paiement enregistré',dètRest:'Reste dû',atik:'articles',vantP:'ventes',okPaye:'Payé',depase:'Cette quantité dépasse le stock enregistré. Touchez encore pour continuer.',kontinye:'Continuer quand même',chwaziKantite:'Indiquez la quantité à vendre',
+  ajoutePanye:'Ajouter au panier',cheche:'Rechercher un produit…',chwaziInite:"Choisissez l'unité",aRachete:'Articles à racheter',mouvman:'Mouvements de stock',fichieEnvalid:"Fichier invalide ou ce n'est pas une sauvegarde Ti Kès.",doneChaje:'Données restaurées. Toutes les données ont été remplacées.',noteChaje:'Restaurer remplace toutes les données déjà présentes sur le téléphone.',sovgad:'Sauvegardes',lajanAntre:'Argent encaissé',noteJodi:"Une vente à crédit compte comme vente, mais ce n'est pas de l'argent encaissé. Argent encaissé = ventes comptant + paiements de dettes.",sovgadOto:'Sauvegardes automatiques',sovgadOtoNòt:'Une sauvegarde est créée toutes les 6 heures et avant chaque restauration. Les dix dernières sont conservées.',retabli:'Restaurer',retabliQ:'Remplacer toutes les données par cette sauvegarde ?',pemanDet:'Paiements de dettes',pemanFet:'Paiement enregistré',dètRest:'Reste dû',atik:'articles',vantP:'ventes',okPaye:'Payé',depase:'Cette quantité dépasse le stock enregistré. Touchez encore pour continuer.',kontinye:'Continuer quand même',chwaziKantite:'Indiquez la quantité à vendre',
   mèsi:'Merci !',vant:'Vente'
  }
 };
@@ -286,11 +286,13 @@ function viewJodi(){
  const baks=loadBaks();
  const bakList=baks.length?baks.map((b,i)=>`<div class="cartline" style="align-items:center"><div><div style="font-weight:650">${new Date(b.ts).toLocaleDateString('fr-FR')} · ${new Date(b.ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div><div class="pstock">${b.products} ${esc(t('atik'))} · ${b.sales} ${esc(t('vantP'))}</div></div><button class="btn small ghost" data-act="autorest" data-i="${i}" style="margin:0">${esc(t('retabli'))}</button></div>`).join(''):`<div class="empty">${esc(t('paGen'))}</div>`;
  return `${banner}
- <div class="two"><div class="stat"><div class="k">${esc(t('vantJodi'))}</div><div class="v">${money(cash+cred)}</div></div>
+ <div class="two"><div class="stat"><div class="k">${esc(t('lajanAntre'))}</div><div class="v">${money(cash+paid)}</div></div>
+ <div class="stat"><div class="k">${esc(t('vantJodi'))}</div><div class="v">${money(cash+cred)}</div></div>
  <div class="stat"><div class="k">${esc(t('kantiteVant'))}</div><div class="v">${today.length}</div></div>
  <div class="stat"><div class="k">${esc(t('kach'))}</div><div class="v">${money(cash)}</div></div>
  <div class="stat"><div class="k">${esc(t('kredi'))}</div><div class="v">${money(cred)}</div></div>
  <div class="stat"><div class="k">${esc(t('pemanDet'))}</div><div class="v">${money(paid)}</div></div></div>
+ <div class="pstock" style="margin:-4px 2px 12px">${esc(t('noteJodi'))}</div>
  <h2>${esc(t('dènyeVant'))}</h2><div class="card">${list}</div>
  <h2>${esc(t('konfig'))}</h2><div class="card"><form data-form="settings">
   <label>${esc(t('biz'))}</label><input name="shop" required value="${esc(db.settings.shop||'')}">
