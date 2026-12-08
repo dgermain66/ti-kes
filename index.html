@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='6.9';
+window.TIKES_VERSION='7.0';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -95,7 +95,7 @@ const T={
   konfig:'Konfigirasyon',biz:'Non antrepriz',cur:'Lajan',resevwa:'Montan resevwa',monnaieRann:'Monnaie pou rann',ensif:'Montan an manke',resuAtann:'resu ap tann',voyeKounye:'Voye kounye a',chwaziKliyan:'Chwazi kliyan',sanKliyan:'Kliyan nan kach',
   initeDebaz:'Inite debaz',priInite:'Pri pa inite',mamit:'Mamit (non)',anGode:'= an gode',priMamit:'Pri mamit',sakAnMamit:'Sak = an mamit',sak:'Sak (non)',priSak:'Pri sak',kantiteDebaz:'Kantite an inite debaz',rantre:'Rantre stock',inite:'Inite',ajouteStock:'Ajoute nan stock',
   mamitNanSak:'Mamit nan sak la',modifye:'Modifye',noteInite:'Chak liy: non inite a, kantite li vo nan inite anba a, epi pri li.',
-  ajoutePanye:'Ajoute nan panye',cheche:'Chèche yon pwodwi…',chwaziInite:'Chwazi inite a',aRachete:'Atik pou rachte',mouvman:'Mouvman stock',fichieEnvalid:'Fichie a pa bon oswa li pa yon sovgad Ti Kès.',doneChaje:'Done yo chaje. Tout done yo ranplase.',noteChaje:'Chaje done ranplase tout done ki deja nan telefòn lan.',sovgad:'Sovgad',lajanAntre:'Lajan antre',payeAdj:'peye',istorik:'Istorek',we:'Wè',kopyeInite:'Kopye inite yon lòt pwodwi',kopye:'Kopye',lektiSel:'Lekti sèlman. Anyen pa chanje nan done yo.',noteJodi:'Vant sou kredi konte kòm vant, men se pa lajan ki antre. Lajan antre = vant kach + peman dèt.',sovgadOto:'Sovgad otomatik',sovgadOtoNòt:'Yon sovgad kreye chak 6 èdtan ak anvan chak restorasyon. Dis dènye yo kenbe.',retabli:'Retabli',retabliQ:'Ranplase tout done yo ak sovgad sa a ?',pemanDet:'Peman dèt',pemanFet:'Peman anrejistre',dètRest:'Rès dèt',atik:'atik',vantP:'vant',okPaye:'Peye',depase:'Kantite sa a depase sa ki nan stock la. Peze ankò pou kontinye.',kontinye:'Kontinye kanmenm',chwaziKantite:'Mete kantite ou vle vann',mezi:'Mezi',chwaziMezi:'Chwazi mezi a',kantiteSel:'Kantite',
+  ajoutePanye:'Ajoute nan panye',cheche:'Chèche yon pwodwi…',chwaziInite:'Chwazi inite a',aRachete:'Atik pou rachte',mouvman:'Mouvman stock',fichieEnvalid:'Fichie a pa bon oswa li pa yon sovgad Ti Kès.',doneChaje:'Done yo chaje. Tout done yo ranplase.',noteChaje:'Chaje done ranplase tout done ki deja nan telefòn lan.',sovgad:'Sovgad',lajanAntre:'Lajan antre',payeAdj:'peye',istorik:'Istorek',we:'Wè',kopyeInite:'Kopye inite yon lòt pwodwi',kopye:'Kopye',lektiSel:'Lekti sèlman. Anyen pa chanje nan done yo.',noteJodi:'Vant sou kredi konte kòm vant, men se pa lajan ki antre. Lajan antre = vant kach + peman dèt.',sovgadOto:'Sovgad otomatik',sovgadOtoNòt:'Yon sovgad kreye chak 6 èdtan ak anvan chak restorasyon. Dis dènye yo kenbe.',retabli:'Retabli',retabliQ:'Ranplase tout done yo ak sovgad sa a ?',pemanDet:'Peman dèt',pemanFet:'Peman anrejistre',dètRest:'Rès dèt',atik:'atik',vantP:'vant',okPaye:'Peye',depase:'Kantite sa a depase sa ki nan stock la. Peze ankò pou kontinye.',kontinye:'Kontinye kanmenm',chwaziKantite:'Mete kantite ou vle vann',mezi:'Mezi',chwaziMezi:'Chwazi mezi a',kantiteSel:'Kantite',otKantite:'Oswa tape kantite a',otKantitePh:'pa egzanp 7',tipAtik:'Tip atik',kiMezire:'Ki mezire (liv, gode, lit…)',kiKonte:'Ki konte (sabon, bwat…)',
   mèsi:'Mèsi !',vant:'Vant'
  },
  fr:{
@@ -114,7 +114,7 @@ const T={
   konfig:'Réglages',biz:"Nom de l'entreprise",cur:'Monnaie',resevwa:'Montant reçu',monnaieRann:'Monnaie à rendre',ensif:'Montant insuffisant',resuAtann:'reçus en attente',voyeKounye:'Envoyer maintenant',chwaziKliyan:'Choisir le client',sanKliyan:'Client de passage',
   initeDebaz:'Unité de base',priInite:'Prix par unité',mamit:'Marmite (nom)',anGode:'= en unités de base',priMamit:'Prix marmite',sakAnMamit:'Sac = en marmites',sak:'Sac (nom)',priSak:'Prix sac',kantiteDebaz:'Quantité en unités de base',rantre:'Entrée de stock',inite:'Unité',ajouteStock:'Ajouter au stock',
   mamitNanSak:'Marmites par sac',modifye:'Modifier',noteInite:"Chaque ligne : nom de l'unité, combien elle vaut de l'unité du dessous, puis son prix.",
-  ajoutePanye:'Ajouter au panier',cheche:'Rechercher un produit…',chwaziInite:"Choisissez l'unité",aRachete:'Articles à racheter',mouvman:'Mouvements de stock',fichieEnvalid:"Fichier invalide ou ce n'est pas une sauvegarde Ti Kès.",doneChaje:'Données restaurées. Toutes les données ont été remplacées.',noteChaje:'Restaurer remplace toutes les données déjà présentes sur le téléphone.',sovgad:'Sauvegardes',lajanAntre:'Argent encaissé',payeAdj:'payé',istorik:'Historique',we:'Voir',kopyeInite:"Copier les unités d'un autre produit",kopye:'Copier',lektiSel:"Lecture seule. Rien n'est modifié dans les données.",noteJodi:"Une vente à crédit compte comme vente, mais ce n'est pas de l'argent encaissé. Argent encaissé = ventes comptant + paiements de dettes.",sovgadOto:'Sauvegardes automatiques',sovgadOtoNòt:'Une sauvegarde est créée toutes les 6 heures et avant chaque restauration. Les dix dernières sont conservées.',retabli:'Restaurer',retabliQ:'Remplacer toutes les données par cette sauvegarde ?',pemanDet:'Paiements de dettes',pemanFet:'Paiement enregistré',dètRest:'Reste dû',atik:'articles',vantP:'ventes',okPaye:'Payé',depase:'Cette quantité dépasse le stock enregistré. Touchez encore pour continuer.',kontinye:'Continuer quand même',chwaziKantite:'Indiquez la quantité à vendre',mezi:'Mesure',chwaziMezi:'Choisissez la mesure',kantiteSel:'Quantité',
+  ajoutePanye:'Ajouter au panier',cheche:'Rechercher un produit…',chwaziInite:"Choisissez l'unité",aRachete:'Articles à racheter',mouvman:'Mouvements de stock',fichieEnvalid:"Fichier invalide ou ce n'est pas une sauvegarde Ti Kès.",doneChaje:'Données restaurées. Toutes les données ont été remplacées.',noteChaje:'Restaurer remplace toutes les données déjà présentes sur le téléphone.',sovgad:'Sauvegardes',lajanAntre:'Argent encaissé',payeAdj:'payé',istorik:'Historique',we:'Voir',kopyeInite:"Copier les unités d'un autre produit",kopye:'Copier',lektiSel:"Lecture seule. Rien n'est modifié dans les données.",noteJodi:"Une vente à crédit compte comme vente, mais ce n'est pas de l'argent encaissé. Argent encaissé = ventes comptant + paiements de dettes.",sovgadOto:'Sauvegardes automatiques',sovgadOtoNòt:'Une sauvegarde est créée toutes les 6 heures et avant chaque restauration. Les dix dernières sont conservées.',retabli:'Restaurer',retabliQ:'Remplacer toutes les données par cette sauvegarde ?',pemanDet:'Paiements de dettes',pemanFet:'Paiement enregistré',dètRest:'Reste dû',atik:'articles',vantP:'ventes',okPaye:'Payé',depase:'Cette quantité dépasse le stock enregistré. Touchez encore pour continuer.',kontinye:'Continuer quand même',chwaziKantite:'Indiquez la quantité à vendre',mezi:'Mesure',chwaziMezi:'Choisissez la mesure',kantiteSel:'Quantité',otKantite:'Ou tapez une autre quantité',otKantitePh:'par exemple 7',tipAtik:"Type d'article",kiMezire:'Se mesure (livre, gode, litre…)',kiKonte:'Se compte (savon, boîte…)',
   mèsi:'Merci !',vant:'Vente'
  }
 };
@@ -258,11 +258,15 @@ function viewStock(){
   <datalist id="uniteLis"><option>gode</option><option>demi gode</option><option>mamit</option><option>sak</option><option>liv</option><option>ons</option><option>gloss</option><option>demi gloss</option><option>coca</option><option>demi quart</option><option>quart</option><option>demi galon</option><option>galon</option><option>gallon</option><option>lit</option><option>kg</option><option>gram</option><option>boutèy</option><option>kès</option><option>pakè</option><option>douzèn</option></datalist>
   ${productForm(null)}</div>`;
 }
+const MEASW=/^(liv|livre|lb|kg|kilo|g|gr|gram|gramm|lit|litre|l|galon|gallon|gode|gloss|ons|once|oz|mamit|marmit|sak|pint|ver)$/i;
+function isMeas(p){const us=U(p);if(!us.length)return false;if(typeof p.meas==='boolean')return p.meas;return us.length>1||MEASW.test(String(us[0].n||'').trim());}
 function productForm(p){
  const un=p?U(p):null;
  const rows=un&&un.length>1?un.slice(1).map((u,i)=>unitRowHtml(u.n,r2(u.f/un[i].f),u.p)).join(''):'';
  return `<form data-form="product"${p?' data-id="'+p.id+'"':''}>
    <label>${esc(t('non'))}</label><input name="name" required placeholder="Diri" value="${p?esc(p.name):''}">
+   <label>${esc(t('tipAtik'))}</label>
+   <select name="typ"><option value="1"${(!p||isMeas(p))?' selected':''}>${esc(t('kiMezire'))}</option><option value="0"${(p&&!isMeas(p))?' selected':''}>${esc(t('kiKonte'))}</option></select>
    <div class="two"><div><label>${esc(t('initeDebaz'))}</label><input name="u0n" value="${esc(un?un[0].n:'gode')}" list="uniteLis" required></div>
    <div><label>${esc(t('priInite'))}</label><input name="u0p" type="text" inputmode="decimal" required placeholder="25" value="${un?esc(numStr(un[0].p)):''}"></div></div>
    <div class="pstock" style="margin:8px 0 4px">${esc(t('noteInite'))}</div>
@@ -370,18 +374,25 @@ function renderSheet(){
  } else if(m.type==='qty'){
   const p=db.products.find(x=>x.id===m.id);
   if(!p){state.modal=null;render();return;}
-  const us=U(p);const meas=us.length>1;const mb=Math.min(Math.max(0,+m.mu||0),us.length-1);
-  const q=+m.q||0;const warn=!!m.over;const tot=r2(q*(+us[mb].p||0));
+  const us=U(p);const meas=isMeas(p);const mb=Math.min(Math.max(0,+m.mu||0),us.length-1);
+  const LQ=meas?[0.25,0.5,0.75,1,1.5,2,3,5,10]:[1,2,3,5,10,20];
+  const mq=(m.mq==null?LQ[Math.min(meas?3:0,LQ.length-1)]:+m.mq);
+  const q=(+m.q>0)?+m.q:mq;const warn=!!m.over;
+  const tot=r2(q*(+us[mb].p||0));
+  const lab=v=>v===0.25?'¼':v===0.5?'½':v===0.75?'¾':v===1.5?'1½':String(v).replace('.',',');
   el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
    <h3>${esc(p.name)}</h3>
    <div class="pstock" style="margin-bottom:8px">${esc(meas?t('chwaziMezi'):t('chwaziKantite'))}</div>
    <form data-form="qty" data-id="${p.id}" data-mb="${mb}">
-    ${meas?`<label>${esc(t('mezi'))}</label>
-    <select name="mu">${us.map((u,i)=>`<option value="${i}"${i===mb?' selected':''}>${esc(u.n)} — ${money(u.p)}</option>`).join('')}</select>`:''}
-    <label>${esc(t('kantite'))}</label>
-    <input class="minp" name="q" data-u="0" type="text" inputmode="decimal" value="${q?numStr(q):''}" placeholder="0" style="width:100%;text-align:center;font-weight:700;font-size:20px">
-    <div style="display:flex;gap:4px;margin:8px 0 9px">${(meas?[0.25,0.5,0.75,1,2,3]:[1,2,3,5,10]).map(v=>`<button type="button" class="btn ghost" data-act="qfrac" data-u="0" data-v="${v}" style="flex:1;margin:0;padding:6px 0;font-size:13px;min-width:0">${v===0.25?'¼':v===0.5?'½':v===0.75?'¾':v}</button>`).join('')}</div>
-    <div class="total" style="margin-top:6px"><span>${esc(t('total'))}</span><span id="qtot">${money(tot)}</span></div>
+    <div class="two">
+     <div><label>${esc(t('kantiteSel'))}</label>
+      <select name="mq">${LQ.map(v=>`<option value="${v}"${Math.abs(v-mq)<1e-9?' selected':''}>${lab(v)}</option>`).join('')}</select></div>
+     ${meas?`<div><label>${esc(t('mezi'))}</label>
+      <select name="mu">${us.map((u,i)=>`<option value="${i}"${i===mb?' selected':''}>${esc(u.n)} — ${money(u.p)}</option>`).join('')}</select></div>`:''}
+    </div>
+    <label>${esc(t('otKantite'))}</label>
+    <input class="minp" name="q" type="text" inputmode="decimal" value="${m.q!=null&&+m.q>0?numStr(+m.q):''}" placeholder="${esc(t('otKantitePh'))}">
+    <div class="total" style="margin-top:8px"><span>${esc(t('total'))}</span><span id="qtot">${money(tot)}</span></div>
     ${warn?`<div class="note" style="color:var(--red);margin-top:8px">${esc(t('depase'))}</div>`:''}
     <button class="btn primary" type="submit" style="margin-top:10px">${esc(warn?t('kontinye'):t('ajoutePanye'))}</button>
     <button class="btn ghost" type="button" data-act="closesheet">${esc(t('anile'))}</button>
@@ -520,7 +531,8 @@ document.addEventListener('input',e=>{
   const v=parseNum(e.target.value);
   state.modal.q=isFinite(v)?v:0;state.modal.over=null;
   const p=db.products.find(x=>x.id===state.modal.id);if(p){const us=U(p);const mb=Math.min(Math.max(0,+state.modal.mu||0),us.length-1);
-   const tot=(+state.modal.q||0)*(+us[mb].p||0);
+   const qq=(+state.modal.q>0)?+state.modal.q:(+state.modal.mq||1);
+   const tot=qq*(+us[mb].p||0);
    const tt=document.getElementById('qtot');if(tt)tt.textContent=money(r2(tot));}
   return;}
  if(e.target&&e.target.id==='qsearch'){state.qv=e.target.value;filterList('data-pname',state.qv);return;}
@@ -533,11 +545,12 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  const su=e.target;if(!su)return;
- if(su.name==='mu'&&state.modal&&state.modal.type==='qty'){
-   state.modal.mu=+su.value;state.modal.over=null;
+ if((su.name==='mu'||su.name==='mq')&&state.modal&&state.modal.type==='qty'){
+   state.modal[su.name]=+su.value;state.modal.over=null;
    const p=db.products.find(x=>x.id===state.modal.id);
-   if(p){const us=U(p);const i=Math.min(Math.max(0,+su.value),us.length-1);
-     const tt=document.getElementById('qtot');if(tt)tt.textContent=money(r2((+state.modal.q||0)*(+us[i].p||0)));}
+   if(p){const us=U(p);const i=Math.min(Math.max(0,+state.modal.mu||0),us.length-1);
+     const qq=(+state.modal.q>0)?+state.modal.q:(+state.modal.mq||1);
+     const tt=document.getElementById('qtot');if(tt)tt.textContent=money(r2(qq*(+us[i].p||0)));}
    return;}
  if(su.name!=='u')return;
  const fm=su.closest('form[data-form="restock"]');if(!fm)return;
@@ -562,20 +575,21 @@ document.addEventListener('submit',e=>{
    const ns=d.getAll('un'),fs2=d.getAll('uf'),ps=d.getAll('up');
    for(let i=0;i<ns.length;i++){const nm=(ns[i]||'').trim();const fac=parseNum(fs2[i]||'');const pr=parseNum(ps[i]||'');
      if(nm&&isFinite(fac)&&fac>1&&isFinite(pr)&&pr>0)units.push({n:nm,f:fac*units[units.length-1].f,p:pr});}
-   const nm=d.get('name').trim();
+   const nm=d.get('name').trim();const ms=d.get('typ')==='1';
    if(f.dataset.id){const p=db.products.find(x=>x.id===f.dataset.id);
-     if(p){p.name=nm;p.units=units;save();render();return;}}
-   const np={id:uid(),name:nm,stock:0,units};db.products.push(np);
+     if(p){p.name=nm;p.units=units;p.meas=ms;save();render();return;}}
+   const np={id:uid(),name:nm,stock:0,units,meas:ms};db.products.push(np);
    const st=Math.max(0,+(d.get('stock')||0));if(st>0)addMove(np.id,'in',st,t('kantiteDebaz'),'');
    save();render();return;}
  if(f.dataset.form==='qty'){
    const p=db.products.find(x=>x.id===f.dataset.id);if(!p){state.modal=null;render();return;}
    const us=U(p);const i=Math.min(Math.max(0,+(d.get('mu')||f.dataset.mb||0)),us.length-1);const u=us[i];
-   const q=Math.max(0,parseNum(d.get('q')||'0')||0);
+   const free=parseNum(d.get('q')||'0');
+   const q=Math.max(0,(isFinite(free)&&free>0)?free:(parseNum(d.get('mq')||'1')||1));
    if(!(q>0)){alert(t('kantite'));return;}
    const need=r2(q*(u.f||1));
    if(need>(+p.stock||0)+0.000001&&!(state.modal&&state.modal.over)){
-     state.modal={type:'qty',id:p.id,mu:i,q,over:need};render();return;}
+     state.modal={type:'qty',id:p.id,mu:i,mq:+d.get('mq')||1,q,q0:free,over:need};render();return;}
    const c=state.cart.find(z=>z.pid===p.id&&z.uidx===i);
    if(c)c.qty=r2(c.qty+q);
    else state.cart.push({pid:p.id,uidx:i,name:p.name,uname:u.n,price:u.p,factor:u.f,qty:q});
