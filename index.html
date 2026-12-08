@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='6.6';
+window.TIKES_VERSION='6.7';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -376,10 +376,11 @@ function renderSheet(){
    <h3>${esc(p.name)}</h3>
    <div class="pstock" style="margin-bottom:8px">${esc(t('chwaziKantite'))}</div>
    <form data-form="qty" data-id="${p.id}">
-    ${us.map((u,i)=>`<div class="cartline" style="align-items:center">
+    ${us.map((u,i)=>`<div class="cartline" style="align-items:center;padding-bottom:2px">
       <div><div style="font-weight:650">${esc(u.n)}</div><div class="pstock">${money(u.p)} / ${esc(u.n)}</div></div>
       <div class="qty"><input class="minp" name="q${i}" data-u="${i}" type="text" inputmode="decimal" value="${qs[i]?numStr(qs[i]):''}" placeholder="0" style="width:74px;text-align:center;font-weight:700"></div>
-     </div>`).join('')}
+     </div>
+     <div style="display:flex;gap:4px;margin:0 0 9px">${[0.25,0.5,0.75,1,2,5].map(v=>`<button type="button" class="btn ghost" data-act="qfrac" data-u="${i}" data-v="${v}" style="flex:1;margin:0;padding:5px 0;font-size:12px;min-width:0">${v===0.25?'¼':v===0.5?'½':v===0.75?'¾':v}</button>`).join('')}</div>`).join('')}
     <div class="total" style="margin-top:6px"><span>${esc(t('total'))}</span><span id="qtot">${money(r2(tot))}</span></div>
     ${warn?`<div class="note" style="color:var(--red);margin-top:8px">${esc(t('depase'))}</div>`:''}
     <button class="btn primary" type="submit" style="margin-top:10px">${esc(warn?t('kontinye'):t('ajoutePanye'))}</button>
@@ -456,6 +457,14 @@ document.addEventListener('click',e=>{
    return;}
  if(a==='inc'||a==='dec'){const i=+b.dataset.i;const c=state.cart[i];if(!c)return;
    c.qty=r2(c.qty+(a==='inc'?1:-1));if(c.qty<=0)state.cart.splice(i,1);render();return;}
+ if(a==='qfrac'){if(!state.modal||state.modal.type!=='qty')return;
+   const i=+b.dataset.u,v=+b.dataset.v;
+   state.modal.qs=state.modal.qs||{};state.modal.qs[i]=v;state.modal.over=null;
+   const inp=document.querySelector('.minp[data-u="'+i+'"]');if(inp)inp.value=numStr(v);
+   const p=db.products.find(x=>x.id===state.modal.id);
+   if(p){const us=U(p);const tot=us.reduce((a,u,k)=>a+(+state.modal.qs[k]||0)*(+u.p||0),0);
+     const tt=document.getElementById('qtot');if(tt)tt.textContent=money(r2(tot));}
+   return;}
  if(a==='pay'){pay(b.dataset.mode);return;}
  if(a==='copyunits'){
    const sel=document.getElementById('unitSrc');if(!sel)return;
