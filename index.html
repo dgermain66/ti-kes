@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='7.6';
+window.TIKES_VERSION='7.7';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -336,7 +336,7 @@ function viewJodi(){
  <div class="two"><div><label>${esc(t('goud'))}</label><input id="cvG" type="text" inputmode="decimal" placeholder="500"></div>
  <div><label>$HT</label><input id="cvH" type="text" inputmode="decimal" placeholder="100"></div></div>
  <div class="two" style="margin-top:6px"><div><label>$US</label><input id="cvU" type="text" inputmode="decimal" placeholder="4"></div><div></div></div>
- <div class="two" style="margin-top:8px"><div><label>1 $HT =</label><input id="rtH" type="text" inputmode="decimal" value="${esc(numStr(rate()))}"></div>
+ <div class="two" style="margin-top:8px"><div><label>1 $HT =</label><div class="pstock" style="font-weight:650;padding-top:8px">${esc(numStr(rate()))} G</div></div>
  <div><label>1 $US =</label><input id="rtU" type="text" inputmode="decimal" value="${esc(numStr(rateUsd()))}"></div></div>
  <div class="pstock" style="margin-top:6px">${esc(t('kambioNote'))}</div></div>
  <h2>${esc(t('istorik'))}</h2><div class="card">${historyHtml()}</div>
@@ -344,8 +344,7 @@ function viewJodi(){
   <label>${esc(t('biz'))}</label><input name="shop" required value="${esc(db.settings.shop||'')}">
   <div class="two"><div><label>${esc(t('telefon'))}</label><input name="phone" type="tel" value="${esc(db.settings.phone||'')}"></div>
   <div><label>${esc(t('cur'))}</label><input name="cur" maxlength="4" value="${esc(db.settings.cur||'G')}"></div></div>
-  <div class="two"><div><label>${esc(t('kambio'))}</label><input name="rate" type="text" inputmode="decimal" value="${esc(numStr(rate()))}"></div>
-  <div><label>${esc(t('kambioUs'))}</label><input name="rateusd" type="text" inputmode="decimal" value="${esc(numStr(rateUsd()))}"></div></div>
+  <label>${esc(t('kambioUs'))}</label><input name="rateusd" type="text" inputmode="decimal" value="${esc(numStr(rateUsd()))}">
   <button class="btn primary" type="submit">${esc(t('anrejistre'))}</button></form></div>
  <h2>${esc(t('sovgad'))}</h2><div class="card">
  <div class="two"><button class="btn ghost" data-act="backup">${esc(t('sove'))}</button>
@@ -633,7 +632,7 @@ document.addEventListener('focusin',e=>{
 });
 document.addEventListener('change',e=>{
  const su=e.target;if(!su)return;
- if(su.id==='rtH'||su.id==='rtU'){const v=parseNum(su.value);if(isFinite(v)&&v>0){db.settings=db.settings||{};if(su.id==='rtH')db.settings.rate=v;else db.settings.rateusd=v;save();render();}return;}
+ if(su.id==='rtU'){const v=parseNum(su.value);if(isFinite(v)&&v>0){db.settings=db.settings||{};db.settings.rateusd=v;save();render();}return;}
  if((su.name==='mu'||su.name==='mq')&&state.modal&&state.modal.type==='qty'){
    state.modal[su.name]=+su.value;state.modal.over=null;
    const p=db.products.find(x=>x.id===state.modal.id);
