@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='5.9';
+window.TIKES_VERSION='6.0';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -95,7 +95,7 @@ const T={
   konfig:'Konfigirasyon',biz:'Non antrepriz',cur:'Lajan',resevwa:'Montan resevwa',monnaieRann:'Monnaie pou rann',ensif:'Montan an manke',resuAtann:'resu ap tann',voyeKounye:'Voye kounye a',chwaziKliyan:'Chwazi kliyan',sanKliyan:'Kliyan nan kach',
   initeDebaz:'Inite debaz',priInite:'Pri pa inite',mamit:'Mamit (non)',anGode:'= an gode',priMamit:'Pri mamit',sakAnMamit:'Sak = an mamit',sak:'Sak (non)',priSak:'Pri sak',kantiteDebaz:'Kantite an inite debaz',rantre:'Rantre stock',inite:'Inite',ajouteStock:'Ajoute nan stock',
   mamitNanSak:'Mamit nan sak la',modifye:'Modifye',noteInite:'Chak liy: non inite a, kantite li vo nan inite anba a, epi pri li.',
-  ajoutePanye:'Ajoute nan panye',cheche:'Chèche yon pwodwi…',chwaziInite:'Chwazi inite a',aRachete:'Atik pou rachte',mouvman:'Mouvman stock',fichieEnvalid:'Fichie a pa bon oswa li pa yon sovgad Ti Kès.',doneChaje:'Done yo chaje. Tout done yo ranplase.',noteChaje:'Chaje done ranplase tout done ki deja nan telefòn lan.',depase:'Kantite sa a depase sa ki nan stock la. Peze ankò pou kontinye.',kontinye:'Kontinye kanmenm',chwaziKantite:'Mete kantite ou vle vann',
+  ajoutePanye:'Ajoute nan panye',cheche:'Chèche yon pwodwi…',chwaziInite:'Chwazi inite a',aRachete:'Atik pou rachte',mouvman:'Mouvman stock',fichieEnvalid:'Fichie a pa bon oswa li pa yon sovgad Ti Kès.',doneChaje:'Done yo chaje. Tout done yo ranplase.',noteChaje:'Chaje done ranplase tout done ki deja nan telefòn lan.',sovgad:'Sovgad',sovgadOto:'Sovgad otomatik',sovgadOtoNòt:'Yon sovgad kreye chak 6 èdtan ak anvan chak restorasyon. Dis dènye yo kenbe.',retabli:'Retabli',retabliQ:'Ranplase tout done yo ak sovgad sa a ?',pemanDet:'Peman dèt',pemanFet:'Peman anrejistre',dètRest:'Rès dèt',atik:'atik',vantP:'vant',okPaye:'Peye',depase:'Kantite sa a depase sa ki nan stock la. Peze ankò pou kontinye.',kontinye:'Kontinye kanmenm',chwaziKantite:'Mete kantite ou vle vann',
   mèsi:'Mèsi !',vant:'Vant'
  },
  fr:{
@@ -114,7 +114,7 @@ const T={
   konfig:'Réglages',biz:"Nom de l'entreprise",cur:'Monnaie',resevwa:'Montant reçu',monnaieRann:'Monnaie à rendre',ensif:'Montant insuffisant',resuAtann:'reçus en attente',voyeKounye:'Envoyer maintenant',chwaziKliyan:'Choisir le client',sanKliyan:'Client de passage',
   initeDebaz:'Unité de base',priInite:'Prix par unité',mamit:'Marmite (nom)',anGode:'= en unités de base',priMamit:'Prix marmite',sakAnMamit:'Sac = en marmites',sak:'Sac (nom)',priSak:'Prix sac',kantiteDebaz:'Quantité en unités de base',rantre:'Entrée de stock',inite:'Unité',ajouteStock:'Ajouter au stock',
   mamitNanSak:'Marmites par sac',modifye:'Modifier',noteInite:"Chaque ligne : nom de l'unité, combien elle vaut de l'unité du dessous, puis son prix.",
-  ajoutePanye:'Ajouter au panier',cheche:'Rechercher un produit…',chwaziInite:"Choisissez l'unité",aRachete:'Articles à racheter',mouvman:'Mouvements de stock',fichieEnvalid:"Fichier invalide ou ce n'est pas une sauvegarde Ti Kès.",doneChaje:'Données restaurées. Toutes les données ont été remplacées.',noteChaje:'Restaurer remplace toutes les données déjà présentes sur le téléphone.',depase:'Cette quantité dépasse le stock enregistré. Touchez encore pour continuer.',kontinye:'Continuer quand même',chwaziKantite:'Indiquez la quantité à vendre',
+  ajoutePanye:'Ajouter au panier',cheche:'Rechercher un produit…',chwaziInite:"Choisissez l'unité",aRachete:'Articles à racheter',mouvman:'Mouvements de stock',fichieEnvalid:"Fichier invalide ou ce n'est pas une sauvegarde Ti Kès.",doneChaje:'Données restaurées. Toutes les données ont été remplacées.',noteChaje:'Restaurer remplace toutes les données déjà présentes sur le téléphone.',sovgad:'Sauvegardes',sovgadOto:'Sauvegardes automatiques',sovgadOtoNòt:'Une sauvegarde est créée toutes les 6 heures et avant chaque restauration. Les dix dernières sont conservées.',retabli:'Restaurer',retabliQ:'Remplacer toutes les données par cette sauvegarde ?',pemanDet:'Paiements de dettes',pemanFet:'Paiement enregistré',dètRest:'Reste dû',atik:'articles',vantP:'ventes',okPaye:'Payé',depase:'Cette quantité dépasse le stock enregistré. Touchez encore pour continuer.',kontinye:'Continuer quand même',chwaziKantite:'Indiquez la quantité à vendre',
   mèsi:'Merci !',vant:'Vente'
  }
 };
@@ -143,6 +143,7 @@ function migrate(r){
  if(!r.outbox)r.outbox=[];
  if(!Array.isArray(r.sales))r.sales=[];
  if(!Array.isArray(r.customers))r.customers=[];
+ if(!Array.isArray(r.payments))r.payments=[];
  r.products.forEach(p=>{if(!p.units||!p.units.length)p.units=[{n:'inite',f:1,p:p.price||0}];});
  if(!Array.isArray(r.moves)){r.moves=[];r.products.forEach(p=>{const q=r2(+p.stock||0);r.moves.push({id:uid(),ts:Date.now(),pid:p.id,type:'init',qty:q,label:'',bal:q});});}
  return r;
@@ -154,6 +155,15 @@ function loadDB(){
 }
 let db=loadDB();
 function save(){localStorage.setItem(KEY,JSON.stringify(db));}
+const BKEY='tikes_baks_v1';
+function loadBaks(){try{const a=JSON.parse(localStorage.getItem(BKEY));return Array.isArray(a)?a:[];}catch(e){return [];}}
+function saveBaks(a){try{localStorage.setItem(BKEY,JSON.stringify(a));}catch(e){}}
+function snapshot(reason){
+ try{const a=loadBaks();const d=JSON.parse(JSON.stringify(db));
+  a.unshift({ts:Date.now(),reason:reason||'auto',products:(db.products||[]).length,sales:(db.sales||[]).length,data:d});
+  while(a.length>10)a.pop();
+  saveBaks(a);return a;}catch(e){return loadBaks();}
+}
 function dayStart(){const d=new Date();d.setHours(0,0,0,0);return d.getTime();}
 function stockBal(pid){return r2(db.moves.filter(m=>m.pid===pid).reduce((s,m)=>s+(+m.qty||0),0));}
 function addMove(pid,type,qty,label,ref){
@@ -164,7 +174,7 @@ function addMove(pid,type,qty,label,ref){
  db.moves.push({id:uid(),ts:Date.now(),pid,type,qty:q,label:label||'',ref:ref||'',bal});
  const p=db.products.find(x=>x.id===pid);if(p)p.stock=Math.max(0,bal);
 }
-let state={tab:'vann',cart:[],modal:null,lastSale:null,confirmSale:null,qv:'',qs:''};
+let state={tab:'vann',cart:[],modal:null,lastSale:null,confirmSale:null,confirmPay:null,qv:'',qs:''};
 function filterList(attr,val){const v=String(val||'').trim().toLowerCase();document.querySelectorAll('['+attr+']').forEach(el=>{const n=el.getAttribute(attr)||'';el.style.display=(!v||n.indexOf(v)>=0)?'':'none';});}
 
 function render(){
@@ -249,12 +259,13 @@ function productForm(p){
 }
 function viewKliyan(){
  const tot=db.customers.reduce((s,c)=>s+(c.debt||0),0);
+ const pay=state.confirmPay?`<div class="banner"><b>${esc(t('pemanFet'))}</b> — ${esc(state.confirmPay.name)} : ${money(state.confirmPay.amount)}<div class="pstock" style="margin-top:4px">${esc(t('dètRest'))} : ${money(state.confirmPay.rest)}</div></div>`:'';
  const list=db.customers.length?db.customers.map(c=>`<div class="card"><div class="row">
    <div><div style="font-weight:650">${esc(c.name)}</div><div class="pstock">${esc(c.phone||'')}</div></div>
    <div style="text-align:right"><div style="font-weight:800;color:${c.debt>0?'var(--red)':'var(--green)'}">${money(c.debt||0)}</div>
-   ${c.debt>0?`<button class="btn small ghost" data-act="paydebt" data-id="${c.id}">${esc(t('peye'))}</button>`:''}</div>
+   ${c.debt>0?`<button class="btn small ghost" data-act="paydebt" data-id="${c.id}">${esc(t('peye'))}</button>`:`<span class="pill green">${esc(t('okPaye'))}</span>`}</div>
  </div></div>`).join(''):`<div class="empty">${esc(t('nouvoKliyan'))}</div>`;
- return `<h2>${esc(t('kliyan'))} · ${esc(t('totalDet'))} ${money(tot)}</h2>${list}
+ return `${pay}<h2>${esc(t('kliyan'))} · ${esc(t('totalDet'))} ${money(tot)}</h2>${list}
  <div class="card"><form data-form="customer">
   <label>${esc(t('nouvoKliyan'))}</label><input name="name" required placeholder="Mari Kety">
   <label>${esc(t('telefon'))}</label><input name="phone" type="tel" placeholder="+509 ...">
@@ -265,26 +276,34 @@ function viewJodi(){
  const today=db.sales.filter(x=>x.ts>=s.getTime());
  const cash=today.filter(x=>x.mode==='cash').reduce((a,b)=>a+b.total,0);
  const cred=today.filter(x=>x.mode==='credit').reduce((a,b)=>a+b.total,0);
+ const paid=(db.payments||[]).filter(x=>x.ts>=s.getTime()).reduce((a,b)=>a+(+b.amount||0),0);
  const list=db.sales.slice(-8).reverse().map(x=>`<div class="sale"><div class="row">
    <div><b>${money(x.total)}</b> <span class="pill ${x.mode==='credit'?'red':'green'}">${esc(t(x.mode==='credit'?'kredi':'kach'))}</span></div>
    <div class="m">${new Date(x.ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div></div>
    <div class="m">${x.items.map(i=>numStr(i.qty)+'× '+esc(i.name)+(i.uname?' · '+esc(i.uname):'')).join(', ')}${x.cust?' · '+esc(x.cust):''}</div></div>`).join('')||`<div class="empty">${esc(t('paGen'))}</div>`;
  const banner=state.lastSale?`<div class="banner"><b>${esc(t('vannFet'))}</b> — ${money(state.lastSale.total)}
    <div style="margin-top:8px"><button class="btn small alt" data-act="receipt">${esc(t('resu'))}</button></div></div>`:'';
+ const baks=loadBaks();
+ const bakList=baks.length?baks.map((b,i)=>`<div class="cartline" style="align-items:center"><div><div style="font-weight:650">${new Date(b.ts).toLocaleDateString('fr-FR')} · ${new Date(b.ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div><div class="pstock">${b.products} ${esc(t('atik'))} · ${b.sales} ${esc(t('vantP'))}</div></div><button class="btn small ghost" data-act="autorest" data-i="${i}" style="margin:0">${esc(t('retabli'))}</button></div>`).join(''):`<div class="empty">${esc(t('paGen'))}</div>`;
  return `${banner}
  <div class="two"><div class="stat"><div class="k">${esc(t('vantJodi'))}</div><div class="v">${money(cash+cred)}</div></div>
  <div class="stat"><div class="k">${esc(t('kantiteVant'))}</div><div class="v">${today.length}</div></div>
  <div class="stat"><div class="k">${esc(t('kach'))}</div><div class="v">${money(cash)}</div></div>
- <div class="stat"><div class="k">${esc(t('kredi'))}</div><div class="v">${money(cred)}</div></div></div>
+ <div class="stat"><div class="k">${esc(t('kredi'))}</div><div class="v">${money(cred)}</div></div>
+ <div class="stat"><div class="k">${esc(t('pemanDet'))}</div><div class="v">${money(paid)}</div></div></div>
  <h2>${esc(t('dènyeVant'))}</h2><div class="card">${list}</div>
  <h2>${esc(t('konfig'))}</h2><div class="card"><form data-form="settings">
   <label>${esc(t('biz'))}</label><input name="shop" required value="${esc(db.settings.shop||'')}">
   <div class="two"><div><label>${esc(t('telefon'))}</label><input name="phone" type="tel" value="${esc(db.settings.phone||'')}"></div>
   <div><label>${esc(t('cur'))}</label><input name="cur" maxlength="4" value="${esc(db.settings.cur||'G')}"></div></div>
   <button class="btn primary" type="submit">${esc(t('anrejistre'))}</button></form></div>
+ <h2>${esc(t('sovgad'))}</h2><div class="card">
  <div class="two"><button class="btn ghost" data-act="backup">${esc(t('sove'))}</button>
   <button class="btn ghost" data-act="restore">${esc(t('chaje'))}</button></div>
  <div class="pstock" style="text-align:center;margin-top:6px">${esc(t('noteChaje'))}</div>
+ <div style="margin-top:14px;font-weight:700">${esc(t('sovgadOto'))}</div>
+ <div class="pstock" style="margin-bottom:4px">${esc(t('sovgadOtoNòt'))}</div>
+ ${bakList}</div>
  <div class="note">${esc(t('demoNote'))}</div>`;
 }
 function renderSheet(){
@@ -462,6 +481,11 @@ document.addEventListener('click',e=>{
  if(a==='receipt'){if(!state.lastSale)return;const txt=receiptText(state.lastSale);state.modal={type:'receipt',text:txt};render();return;}
  if(a==='sendwa'){sendReceipt(state.modal.text);state.modal=null;render();return;}
  if(a==='flush'){const q=db.outbox.find(o=>o.status==='pending');if(!q)return;window.open('https://wa.me/?text='+encodeURIComponent(q.text),'_blank');q.status='sent';save();render();return;}
+ if(a==='autorest'){const arr=loadBaks();const bk=arr[+b.dataset.i];if(!bk||!bk.data)return;
+   if(!confirm(t('retabliQ')))return;
+   try{snapshot('avant retablisman');db=migrate(JSON.parse(JSON.stringify(bk.data)));save();
+     state.cart=[];state.modal=null;state.confirmSale=null;state.confirmPay=null;state.tab='vann';render();alert(t('doneChaje'));}catch(e){alert(t('fichieEnvalid'));}
+   return;}
  if(a==='backup'){const blob=new Blob([JSON.stringify(db)],{type:'application/json'});const u=URL.createObjectURL(blob);
    const l=document.createElement('a');l.href=u;l.download='ti-kes-'+new Date().toISOString().slice(0,10)+'.json';
    l.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(l);l.click();
@@ -473,7 +497,7 @@ document.addEventListener('click',e=>{
      const r=new FileReader();
      r.onerror=()=>{alert(t('fichieEnvalid'));clean();};
      r.onload=()=>{try{const d=JSON.parse(String(r.result||''));
-       if(d&&d.products){db=migrate(d);save();state.cart=[];state.modal=null;state.confirmSale=null;state.tab='vann';render();alert(t('doneChaje'));}
+       if(d&&d.products){snapshot('avant restorasyon');db=migrate(d);save();state.cart=[];state.modal=null;state.confirmSale=null;state.tab='vann';render();alert(t('doneChaje'));}
        else alert(t('fichieEnvalid'));}catch(err){alert(t('fichieEnvalid'));}clean();};
      try{r.readAsText(f,'utf-8');}catch(e){alert(t('fichieEnvalid'));clean();}};
    document.body.appendChild(inp);inp.click();return;}
@@ -557,7 +581,14 @@ document.addEventListener('submit',e=>{
    state.modal=null;finishSale('credit',id);return;}
  if(f.dataset.form==='paydebt'){
    const c=db.customers.find(x=>x.id===f.dataset.id);const amt=parseNum(d.get('amount'));
-   if(c&&isFinite(amt)&&amt>0){c.debt=r2(Math.max(0,(c.debt||0)-amt));save();}
+   if(c&&isFinite(amt)&&amt>0){
+     const paid=r2(Math.min(amt,Math.max(0,+c.debt||0)));
+     c.debt=r2(Math.max(0,(c.debt||0)-paid));
+     if(!Array.isArray(db.payments))db.payments=[];
+     db.payments.push({id:uid(),ts:Date.now(),cid:c.id,name:c.name,amount:paid});
+     state.confirmPay={name:c.name,amount:paid,rest:r2(c.debt||0)};
+     save();
+   }
    state.modal=null;render();return;}
 });
 function autoFlush(){
@@ -570,6 +601,7 @@ const _keep=new Set(['HEADER','MAIN','NAV','SCRIPT','STYLE','NOSCRIPT','LINK','M
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.parentNode!==document.body)continue;if(n.id==='sheet')continue;const t=n.tagName;if(t==='DIV'||t==='IFRAME'||t==='A'||t.indexOf('-')>0){n.remove();}}}).observe(document.body,{childList:true});
 const hh=(location.hash||'').replace('#','');if(['vann','stock','kliyan','jodi'].indexOf(hh)>=0)state.tab=hh;
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!window.__swR){window.__swR=1;location.reload();}});}
+(function(){const a=loadBaks();const last=a.length?a[0].ts:0;if(!last||Date.now()-last>6*3600*1000)snapshot('auto');})();
 render();
 </script>
 </body>
