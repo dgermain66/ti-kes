@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='5.5';
+window.TIKES_VERSION='5.6';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -144,7 +144,7 @@ function migrate(r){
  if(!Array.isArray(r.sales))r.sales=[];
  if(!Array.isArray(r.customers))r.customers=[];
  r.products.forEach(p=>{if(!p.units||!p.units.length)p.units=[{n:'inite',f:1,p:p.price||0}];});
- if(!Array.isArray(r.moves)){r.moves=[];r.products.forEach(p=>{const q=r2(+p.stock||0);r.moves.push({id:uid(),ts:Date.now(),pid:p.id,type:'in',qty:q,label:'',bal:q});});}
+ if(!Array.isArray(r.moves)){r.moves=[];r.products.forEach(p=>{const q=r2(+p.stock||0);r.moves.push({id:uid(),ts:Date.now(),pid:p.id,type:'init',qty:q,label:'',bal:q});});}
  return r;
 }
 function loadDB(){
@@ -212,14 +212,14 @@ function viewStock(){
  const low=db.products.filter(p=>(+p.stock||0)<=5*(U(p)[0].f||1));
  const alert=low.length?`<div class="card" style="background:#fff3ee;border-color:#e7b3a5"><b>${low.length} ${esc(t('aRachete'))}</b><div class="pstock" style="margin-top:2px">${low.map(p=>esc(p.name)).join(' · ')}</div></div>`:'';
  const list=db.products.map(p=>{
-  const mv=db.moves.filter(m=>m.pid===p.id&&m.ts>=t0);
+  const mv=db.moves.filter(m=>m.pid===p.id&&m.ts>=t0&&m.type!=='init');
   const din=r2(mv.filter(m=>m.qty>0).reduce((s,m)=>s+(+m.qty||0),0));
   const dout=r2(-mv.filter(m=>m.qty<0).reduce((s,m)=>s+(+m.qty||0),0));
   const base=U(p)[0].n;
   return `<div class="card" data-sname="${esc(p.name.toLowerCase())}"><div class="row">
    <div><div style="font-weight:650">${esc(p.name)}</div><div class="pstock">${esc(stockParts(p))}</div>
    <div class="pstock">${U(p).map(u=>esc(u.n)+': '+money(u.p)).join(' · ')}</div>
-   ${(din||dout)?`<div class="pstock">${esc(t('jodi'))} : +${numStr(din)} / −${numStr(dout)} ${esc(base)}</div>`:''}
+   ${(din||dout)?`<div class="pstock">${esc(t('jodi'))} : ${din?'+'+numStr(din):''}${(din&&dout)?' / ':''}${dout?'−'+numStr(dout):''} ${esc(base)}</div>`:''}
    ${p.stock<=0?`<span class="pill red">${esc(t('fini'))}</span>`:''}</div>
    <div class="qty"><button class="qbtn" data-act="moves" data-id="${p.id}" title="${esc(t('mouvman'))}">≡</button><button class="qbtn" data-act="editprod" data-id="${p.id}" title="${esc(t('modifye'))}">✎</button><button class="qbtn" data-act="restock" data-id="${p.id}">+</button>
    <button class="qbtn" data-act="delp" data-id="${p.id}" style="color:var(--red)">×</button></div>
@@ -266,7 +266,7 @@ function viewJodi(){
  const list=db.sales.slice(-8).reverse().map(x=>`<div class="sale"><div class="row">
    <div><b>${money(x.total)}</b> <span class="pill ${x.mode==='credit'?'red':'green'}">${esc(t(x.mode==='credit'?'kredi':'kach'))}</span></div>
    <div class="m">${new Date(x.ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div></div>
-   <div class="m">${x.items.map(i=>numStr(i.qty)+'× '+esc(i.name)).join(', ')}${x.cust?' · '+esc(x.cust):''}</div></div>`).join('')||`<div class="empty">${esc(t('paGen'))}</div>`;
+   <div class="m">${x.items.map(i=>numStr(i.qty)+'× '+esc(i.name)+(i.uname?' · '+esc(i.uname):'')).join(', ')}${x.cust?' · '+esc(x.cust):''}</div></div>`).join('')||`<div class="empty">${esc(t('paGen'))}</div>`;
  const banner=state.lastSale?`<div class="banner"><b>${esc(t('vannFet'))}</b> — ${money(state.lastSale.total)}
    <div style="margin-top:8px"><button class="btn small alt" data-act="receipt">${esc(t('resu'))}</button></div></div>`:'';
  return `${banner}
