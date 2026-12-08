@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='7.4';
+window.TIKES_VERSION='7.5';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -92,7 +92,7 @@ const T={
   vantJodi:'Vant jodi a',kantiteVant:'Kantite vant',kach:'Lajan kach',
   kredi:'Sou kredi',dènyeVant:'Dènye vant yo',paGen:'Pa gen anyen pou jodi a',
   sove:'Sove done',chaje:'Chaje done',demoNote:'Senk atik demo deja la. Modifye yo nan Stock.',
-  konfig:'Konfigirasyon',kambio:'1 $HT = (nan goud)',konvesyon:'Konvèsyon',goud:'Goud',biz:'Non antrepriz',cur:'Lajan',resevwa:'Montan resevwa',monnaieRann:'Monnaie pou rann',ensif:'Montan an manke',resuAtann:'resu ap tann',voyeKounye:'Voye kounye a',chwaziKliyan:'Chwazi kliyan',sanKliyan:'Kliyan nan kach',
+  konfig:'Konfigirasyon',kambio:'1 $HT = (nan goud)',kambioUs:'1 $US = (nan goud)',konvesyon:'Konvèsyon',goud:'Goud',biz:'Non antrepriz',cur:'Lajan',resevwa:'Montan resevwa',monnaieRann:'Monnaie pou rann',ensif:'Montan an manke',resuAtann:'resu ap tann',voyeKounye:'Voye kounye a',chwaziKliyan:'Chwazi kliyan',sanKliyan:'Kliyan nan kach',
   initeDebaz:'Inite debaz',priInite:'Pri pa inite',mamit:'Mamit (non)',anGode:'= an gode',priMamit:'Pri mamit',sakAnMamit:'Sak = an mamit',sak:'Sak (non)',priSak:'Pri sak',kantiteDebaz:'Kantite an inite debaz',rantre:'Rantre stock',inite:'Inite',ajouteStock:'Ajoute nan stock',
   mamitNanSak:'Mamit nan sak la',modifye:'Modifye',noteInite:'Chak liy: non inite a, kantite li vo nan inite anba a, epi pri li.',
   ajoutePanye:'Ajoute nan panye',cheche:'Chèche yon pwodwi…',chwaziInite:'Chwazi inite a',aRachete:'Atik pou rachte',mouvman:'Mouvman stock',fichieEnvalid:'Fichie a pa bon oswa li pa yon sovgad Ti Kès.',doneChaje:'Done yo chaje. Tout done yo ranplase.',noteChaje:'Chaje done ranplase tout done ki deja nan telefòn lan.',sovgad:'Sovgad',lajanAntre:'Lajan antre',payeAdj:'peye',istorik:'Istorek',we:'Wè',kopyeInite:'Kopye inite yon lòt pwodwi',kopye:'Kopye',lektiSel:'Lekti sèlman. Anyen pa chanje nan done yo.',noteJodi:'Vant sou kredi konte kòm vant, men se pa lajan ki antre. Lajan antre = vant kach + peman dèt.',sovgadOto:'Sovgad otomatik',sovgadOtoNòt:'Yon sovgad kreye chak 6 èdtan ak anvan chak restorasyon. Dis dènye yo kenbe.',retabli:'Retabli',retabliQ:'Ranplase tout done yo ak sovgad sa a ?',pemanDet:'Peman dèt',pemanFet:'Peman anrejistre',dètRest:'Rès dèt',atik:'atik',vantP:'vant',okPaye:'Peye',depase:'Kantite sa a depase sa ki nan stock la. Peze ankò pou kontinye.',kontinye:'Kontinye kanmenm',chwaziKantite:'Mete kantite ou vle vann',mezi:'Mezi',chwaziMezi:'Chwazi mezi a',kantiteSel:'Kantite',otKantite:'Oswa tape kantite a',otKantitePh:'pa egzanp 7',tipAtik:'Tip atik',produit:'Pwodwi',priLot:'Pri pou tout kantite a',ok:'OK',kiMezire:'Ki mezire (liv, gode, lit…)',kiKonte:'Ki konte (sabon, bwat…)',
@@ -111,7 +111,7 @@ const T={
   vantJodi:"Ventes du jour",kantiteVant:'Nombre de ventes',kach:'Comptant',
   kredi:'Crédit',dènyeVant:'Dernières ventes',paGen:'Rien pour aujourd\'hui',
   sove:'Sauvegarder',chaje:'Restaurer',demoNote:'Cinq articles de démonstration sont déjà là. Modifiez-les dans Stock.',
-  konfig:'Réglages',kambio:'1 $HT = (en gourdes)',konvesyon:'Conversion',goud:'Gourdes',biz:"Nom de l'entreprise",cur:'Monnaie',resevwa:'Montant reçu',monnaieRann:'Monnaie à rendre',ensif:'Montant insuffisant',resuAtann:'reçus en attente',voyeKounye:'Envoyer maintenant',chwaziKliyan:'Choisir le client',sanKliyan:'Client de passage',
+  konfig:'Réglages',kambio:'1 $HT = (en gourdes)',kambioUs:'1 $US = (en gourdes)',konvesyon:'Conversion',goud:'Gourdes',biz:"Nom de l'entreprise",cur:'Monnaie',resevwa:'Montant reçu',monnaieRann:'Monnaie à rendre',ensif:'Montant insuffisant',resuAtann:'reçus en attente',voyeKounye:'Envoyer maintenant',chwaziKliyan:'Choisir le client',sanKliyan:'Client de passage',
   initeDebaz:'Unité de base',priInite:'Prix par unité',mamit:'Marmite (nom)',anGode:'= en unités de base',priMamit:'Prix marmite',sakAnMamit:'Sac = en marmites',sak:'Sac (nom)',priSak:'Prix sac',kantiteDebaz:'Quantité en unités de base',rantre:'Entrée de stock',inite:'Unité',ajouteStock:'Ajouter au stock',
   mamitNanSak:'Marmites par sac',modifye:'Modifier',noteInite:"Chaque ligne : nom de l'unité, combien elle vaut de l'unité du dessous, puis son prix.",
   ajoutePanye:'Ajouter au panier',cheche:'Rechercher un produit…',chwaziInite:"Choisissez l'unité",aRachete:'Articles à racheter',mouvman:'Mouvements de stock',fichieEnvalid:"Fichier invalide ou ce n'est pas une sauvegarde Ti Kès.",doneChaje:'Données restaurées. Toutes les données ont été remplacées.',noteChaje:'Restaurer remplace toutes les données déjà présentes sur le téléphone.',sovgad:'Sauvegardes',lajanAntre:'Argent encaissé',payeAdj:'payé',istorik:'Historique',we:'Voir',kopyeInite:"Copier les unités d'un autre produit",kopye:'Copier',lektiSel:"Lecture seule. Rien n'est modifié dans les données.",noteJodi:"Une vente à crédit compte comme vente, mais ce n'est pas de l'argent encaissé. Argent encaissé = ventes comptant + paiements de dettes.",sovgadOto:'Sauvegardes automatiques',sovgadOtoNòt:'Une sauvegarde est créée toutes les 6 heures et avant chaque restauration. Les dix dernières sont conservées.',retabli:'Restaurer',retabliQ:'Remplacer toutes les données par cette sauvegarde ?',pemanDet:'Paiements de dettes',pemanFet:'Paiement enregistré',dètRest:'Reste dû',atik:'articles',vantP:'ventes',okPaye:'Payé',depase:'Cette quantité dépasse le stock enregistré. Touchez encore pour continuer.',kontinye:'Continuer quand même',chwaziKantite:'Indiquez la quantité à vendre',mezi:'Mesure',chwaziMezi:'Choisissez la mesure',kantiteSel:'Quantité',otKantite:'Ou tapez une autre quantité',otKantitePh:'par exemple 7',tipAtik:"Type d'article",produit:'Produit',priLot:'Prix pour cette quantité',ok:'OK',kiMezire:'Se mesure (livre, gode, litre…)',kiKonte:'Se compte (savon, boîte…)',
@@ -127,6 +127,7 @@ const parseNum=s=>{const v=String(s==null?'':s).replace(/\s/g,'').replace(/,/g,'
 const numStr=n=>{const v=r2(n);return (Math.abs(v%1)<0.005?String(Math.round(v)):v.toFixed(2).replace('.',','));};
 const money=n=>{const v=r2(n);const s=Math.abs(v%1)<0.005?nf.format(Math.round(v)):v.toFixed(2).replace('.',',');return s+' '+((db&&db.settings&&db.settings.cur)||'G');};
 const rate=()=>{const r=+(((db||{}).settings||{}).rate);return r>0?r:5;};
+const rateUsd=()=>{const r=+(((db||{}).settings||{}).rateusd);return r>0?r:130;};
 const htStr=v=>{const r=r2((+v||0)/rate());return (Math.abs(r%1)<0.005?nf.format(Math.round(r)):r.toFixed(2).replace('.',','))+' $HT';};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const U=p=>(p.units&&p.units.length)?p.units:[{n:'inite',f:1,p:p.price||0}];
@@ -334,13 +335,15 @@ function viewJodi(){
  <h2>${esc(t('konvesyon'))}</h2><div class="card">
  <div class="two"><div><label>${esc(t('goud'))}</label><input id="cvG" type="text" inputmode="decimal" placeholder="500"></div>
  <div><label>$HT</label><input id="cvH" type="text" inputmode="decimal" placeholder="100"></div></div>
- <div class="pstock">1 $HT = ${esc(numStr(rate()))} G</div></div>
+ <div class="two" style="margin-top:6px"><div><label>$US</label><input id="cvU" type="text" inputmode="decimal" placeholder="4"></div><div></div></div>
+ <div class="pstock">1 $HT = ${esc(numStr(rate()))} G · 1 $US = ${esc(numStr(rateUsd()))} G</div></div>
  <h2>${esc(t('istorik'))}</h2><div class="card">${historyHtml()}</div>
  <h2>${esc(t('konfig'))}</h2><div class="card"><form data-form="settings">
   <label>${esc(t('biz'))}</label><input name="shop" required value="${esc(db.settings.shop||'')}">
   <div class="two"><div><label>${esc(t('telefon'))}</label><input name="phone" type="tel" value="${esc(db.settings.phone||'')}"></div>
   <div><label>${esc(t('cur'))}</label><input name="cur" maxlength="4" value="${esc(db.settings.cur||'G')}"></div></div>
-  <label>${esc(t('kambio'))}</label><input name="rate" type="text" inputmode="decimal" value="${esc(numStr(rate()))}">
+  <div class="two"><div><label>${esc(t('kambio'))}</label><input name="rate" type="text" inputmode="decimal" value="${esc(numStr(rate()))}"></div>
+  <div><label>${esc(t('kambioUs'))}</label><input name="rateusd" type="text" inputmode="decimal" value="${esc(numStr(rateUsd()))}"></div></div>
   <button class="btn primary" type="submit">${esc(t('anrejistre'))}</button></form></div>
  <h2>${esc(t('sovgad'))}</h2><div class="card">
  <div class="two"><button class="btn ghost" data-act="backup">${esc(t('sove'))}</button>
@@ -609,8 +612,12 @@ document.addEventListener('input',e=>{
    return;}
  if(e.target&&e.target.id==='qsearch'){state.qv=e.target.value;return;}
  if(e.target&&e.target.id==='ssearch'){state.qs=e.target.value;filterList('data-sname',state.qs);return;}
- if(e.target&&e.target.id==='cvG'){const v=parseNum(e.target.value);const o=document.getElementById('cvH');if(o)o.value=isFinite(v)&&v?numStr(r2(v/rate())):'';return;}
- if(e.target&&e.target.id==='cvH'){const v=parseNum(e.target.value);const o=document.getElementById('cvG');if(o)o.value=isFinite(v)?numStr(r2(v*rate())):'';return;}
+ if(e.target&&(e.target.id==='cvG'||e.target.id==='cvH'||e.target.id==='cvU')){
+   const v=parseNum(e.target.value);const g=document.getElementById('cvG'),h=document.getElementById('cvH'),u=document.getElementById('cvU');
+   if(e.target.id==='cvG'){if(h)h.value=isFinite(v)&&v?numStr(r2(v/rate())):'';if(u)u.value=isFinite(v)&&v?numStr(r2(v/rateUsd())):'';}
+   else if(e.target.id==='cvH'){const gg=isFinite(v)?r2(v*rate()):0;if(g)g.value=v?numStr(gg):'';if(u)u.value=v?numStr(r2(gg/rateUsd())):'';}
+   else {const gg=isFinite(v)?r2(v*rateUsd()):0;if(g)g.value=v?numStr(gg):'';if(h)h.value=v?numStr(r2(gg/rate())):'';}
+   return;}
  if(e.target.classList&&e.target.classList.contains('qin')){
   const i=+e.target.dataset.qi;const c=state.cart[i];if(!c)return;
   const v=parseNum(e.target.value);c.qty=isFinite(v)&&v>0?v:0;
@@ -650,7 +657,7 @@ document.addEventListener('submit',e=>{
    if(!isFinite(rec)||rec<tot){alert(t('ensif'));return;}
    state.modal=null;finishSale('cash',null,rec);return;}
  if(f.dataset.form==='settings'){
-   db.settings={shop:(d.get('shop')||'Ti Kès').trim()||'Ti Kès',phone:(d.get('phone')||'').trim(),cur:(d.get('cur')||'G').trim()||'G',rate:(parseNum(d.get('rate'))>0?parseNum(d.get('rate')):5)};save();render();return;}
+   db.settings={shop:(d.get('shop')||'Ti Kès').trim()||'Ti Kès',phone:(d.get('phone')||'').trim(),cur:(d.get('cur')||'G').trim()||'G',rate:(parseNum(d.get('rate'))>0?parseNum(d.get('rate')):5),rateusd:(parseNum(d.get('rateusd'))>0?parseNum(d.get('rateusd')):130)};save();render();return;}
  if(f.dataset.form==='product'){
    const p0=parseNum(d.get('u0p'));if(!isFinite(p0)||p0<0){alert(t('pri'));return;}
    const units=[{n:(d.get('u0n')||'inite').trim()||'inite',f:1,p:p0}];
