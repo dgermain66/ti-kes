@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='5.4';
+window.TIKES_VERSION='5.5';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -95,7 +95,7 @@ const T={
   konfig:'Konfigirasyon',biz:'Non antrepriz',cur:'Lajan',resevwa:'Montan resevwa',monnaieRann:'Monnaie pou rann',ensif:'Montan an manke',resuAtann:'resu ap tann',voyeKounye:'Voye kounye a',chwaziKliyan:'Chwazi kliyan',sanKliyan:'Kliyan nan kach',
   initeDebaz:'Inite debaz',priInite:'Pri pa inite',mamit:'Mamit (non)',anGode:'= an gode',priMamit:'Pri mamit',sakAnMamit:'Sak = an mamit',sak:'Sak (non)',priSak:'Pri sak',kantiteDebaz:'Kantite an inite debaz',rantre:'Rantre stock',inite:'Inite',ajouteStock:'Ajoute nan stock',
   mamitNanSak:'Mamit nan sak la',modifye:'Modifye',noteInite:'Chak liy: non inite a, kantite li vo nan inite anba a, epi pri li.',
-  ajoutePanye:'Ajoute nan panye',cheche:'Chèche yon pwodwi…',chwaziInite:'Chwazi inite a',depase:'Kantite sa a depase sa ki nan stock la. Peze ankò pou kontinye.',kontinye:'Kontinye kanmenm',chwaziKantite:'Mete kantite ou vle vann',
+  ajoutePanye:'Ajoute nan panye',cheche:'Chèche yon pwodwi…',chwaziInite:'Chwazi inite a',aRachete:'Atik pou rachte',mouvman:'Mouvman stock',depase:'Kantite sa a depase sa ki nan stock la. Peze ankò pou kontinye.',kontinye:'Kontinye kanmenm',chwaziKantite:'Mete kantite ou vle vann',
   mèsi:'Mèsi !',vant:'Vant'
  },
  fr:{
@@ -114,7 +114,7 @@ const T={
   konfig:'Réglages',biz:"Nom de l'entreprise",cur:'Monnaie',resevwa:'Montant reçu',monnaieRann:'Monnaie à rendre',ensif:'Montant insuffisant',resuAtann:'reçus en attente',voyeKounye:'Envoyer maintenant',chwaziKliyan:'Choisir le client',sanKliyan:'Client de passage',
   initeDebaz:'Unité de base',priInite:'Prix par unité',mamit:'Marmite (nom)',anGode:'= en unités de base',priMamit:'Prix marmite',sakAnMamit:'Sac = en marmites',sak:'Sac (nom)',priSak:'Prix sac',kantiteDebaz:'Quantité en unités de base',rantre:'Entrée de stock',inite:'Unité',ajouteStock:'Ajouter au stock',
   mamitNanSak:'Marmites par sac',modifye:'Modifier',noteInite:"Chaque ligne : nom de l'unité, combien elle vaut de l'unité du dessous, puis son prix.",
-  ajoutePanye:'Ajouter au panier',cheche:'Rechercher un produit…',chwaziInite:"Choisissez l'unité",depase:'Cette quantité dépasse le stock enregistré. Touchez encore pour continuer.',kontinye:'Continuer quand même',chwaziKantite:'Indiquez la quantité à vendre',
+  ajoutePanye:'Ajouter au panier',cheche:'Rechercher un produit…',chwaziInite:"Choisissez l'unité",aRachete:'Articles à racheter',mouvman:'Mouvements de stock',depase:'Cette quantité dépasse le stock enregistré. Touchez encore pour continuer.',kontinye:'Continuer quand même',chwaziKantite:'Indiquez la quantité à vendre',
   mèsi:'Merci !',vant:'Vente'
  }
 };
@@ -138,9 +138,32 @@ function seed(){
    {id:uid(),name:'Kafe',stock:9,units:[{n:'pakè',f:1,p:120},{n:'bwat',f:10,p:1100}]}
  ],sales:[],customers:[]};
 }
-function loadDB(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.products){if(!r.settings)r.settings={shop:'Ti Kès',phone:'',cur:'G'};if(!r.outbox)r.outbox=[];r.products.forEach(p=>{if(!p.units||!p.units.length)p.units=[{n:'inite',f:1,p:p.price||0}];});return r;}}catch(e){}return seed();}
+function migrate(r){
+ if(!r.settings)r.settings={shop:'Ti Kès',phone:'',cur:'G'};
+ if(!r.outbox)r.outbox=[];
+ if(!Array.isArray(r.sales))r.sales=[];
+ if(!Array.isArray(r.customers))r.customers=[];
+ r.products.forEach(p=>{if(!p.units||!p.units.length)p.units=[{n:'inite',f:1,p:p.price||0}];});
+ if(!Array.isArray(r.moves)){r.moves=[];r.products.forEach(p=>{const q=r2(+p.stock||0);r.moves.push({id:uid(),ts:Date.now(),pid:p.id,type:'in',qty:q,label:'',bal:q});});}
+ return r;
+}
+function loadDB(){
+ let r=null;try{r=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+ if(!(r&&r.products))r=seed();
+ return migrate(r);
+}
 let db=loadDB();
 function save(){localStorage.setItem(KEY,JSON.stringify(db));}
+function dayStart(){const d=new Date();d.setHours(0,0,0,0);return d.getTime();}
+function stockBal(pid){return r2(db.moves.filter(m=>m.pid===pid).reduce((s,m)=>s+(+m.qty||0),0));}
+function addMove(pid,type,qty,label,ref){
+ let q=r2(qty);if(!q)return;
+ if(q<0)q=-Math.min(-q,Math.max(0,stockBal(pid)));
+ if(!q)return;
+ const bal=r2(stockBal(pid)+q);
+ db.moves.push({id:uid(),ts:Date.now(),pid,type,qty:q,label:label||'',ref:ref||'',bal});
+ const p=db.products.find(x=>x.id===pid);if(p)p.stock=Math.max(0,bal);
+}
 let state={tab:'vann',cart:[],modal:null,lastSale:null,qv:'',qs:''};
 function filterList(attr,val){const v=String(val||'').trim().toLowerCase();document.querySelectorAll('['+attr+']').forEach(el=>{const n=el.getAttribute(attr)||'';el.style.display=(!v||n.indexOf(v)>=0)?'':'none';});}
 
@@ -185,16 +208,25 @@ function unitRowHtml(n,f,pr){return `<div class="urow"><input name="un" list="un
 function addUnitRow(n,f,pr){const c=document.getElementById('rows');if(!c)return;
  c.insertAdjacentHTML('beforeend',unitRowHtml(n,f,pr));}
 function viewStock(){
- const list=db.products.map(p=>`<div class="card" data-sname="${esc(p.name.toLowerCase())}"><div class="row">
+ const t0=dayStart();
+ const low=db.products.filter(p=>(+p.stock||0)<=5*(U(p)[0].f||1));
+ const alert=low.length?`<div class="card" style="background:#fff3ee;border-color:#e7b3a5"><b>${low.length} ${esc(t('aRachete'))}</b><div class="pstock" style="margin-top:2px">${low.map(p=>esc(p.name)).join(' · ')}</div></div>`:'';
+ const list=db.products.map(p=>{
+  const mv=db.moves.filter(m=>m.pid===p.id&&m.ts>=t0);
+  const din=r2(mv.filter(m=>m.qty>0).reduce((s,m)=>s+(+m.qty||0),0));
+  const dout=r2(-mv.filter(m=>m.qty<0).reduce((s,m)=>s+(+m.qty||0),0));
+  const base=U(p)[0].n;
+  return `<div class="card" data-sname="${esc(p.name.toLowerCase())}"><div class="row">
    <div><div style="font-weight:650">${esc(p.name)}</div><div class="pstock">${esc(stockParts(p))}</div>
    <div class="pstock">${U(p).map(u=>esc(u.n)+': '+money(u.p)).join(' · ')}</div>
+   ${(din||dout)?`<div class="pstock">${esc(t('jodi'))} : +${numStr(din)} / −${numStr(dout)} ${esc(base)}</div>`:''}
    ${p.stock<=0?`<span class="pill red">${esc(t('fini'))}</span>`:''}</div>
-   <div class="qty"><button class="qbtn" data-act="editprod" data-id="${p.id}" title="${esc(t('modifye'))}">✎</button><button class="qbtn" data-act="restock" data-id="${p.id}">+</button>
+   <div class="qty"><button class="qbtn" data-act="moves" data-id="${p.id}" title="${esc(t('mouvman'))}">≡</button><button class="qbtn" data-act="editprod" data-id="${p.id}" title="${esc(t('modifye'))}">✎</button><button class="qbtn" data-act="restock" data-id="${p.id}">+</button>
    <button class="qbtn" data-act="delp" data-id="${p.id}" style="color:var(--red)">×</button></div>
- </div></div>`).join('');
+  </div></div>`;}).join('');
  return `<h2>${esc(t('stock'))}</h2>
  <div class="card" style="padding:6px 8px;margin-bottom:9px"><input id="ssearch" type="search" placeholder="${esc(t('cheche'))}" value="${esc(state.qs||'')}" style="margin:0;border:0;background:transparent"></div>
- ${list}
+ ${alert}${list}
  <h2>${esc(t('ajoutePwodwi'))}</h2><div class="card">
   <datalist id="uniteLis"><option>gode</option><option>mamit</option><option>sak</option><option>liv</option><option>ons</option><option>gloss</option><option>demi gloss</option><option>coca</option><option>demi quart</option><option>quart</option><option>demi galon</option><option>galon</option><option>gallon</option><option>lit</option><option>kg</option><option>gram</option><option>boutèy</option><option>kès</option><option>pakè</option><option>douzèn</option></datalist>
   ${productForm(null)}</div>`;
@@ -312,6 +344,23 @@ function renderSheet(){
     <button class="btn primary" type="submit" style="margin-top:10px">${esc(warn?t('kontinye'):t('ajoutePanye'))}</button>
     <button class="btn ghost" type="button" data-act="closesheet">${esc(t('anile'))}</button>
    </form></div></div>`;
+ } else if(m.type==='moves'){
+  const p=db.products.find(x=>x.id===m.id);
+  if(!p){state.modal=null;render();return;}
+  const ms=db.moves.filter(x=>x.pid===p.id).slice(-30).reverse();
+  const rows=ms.length?ms.map(x=>{
+   const d=new Date(x.ts);
+   return `<div class="cartline" style="align-items:center">
+    <div><div style="font-weight:700;color:${x.qty<0?'var(--red)':'var(--green)'}">${x.qty>0?'+':''}${numStr(x.qty)} ${esc(U(p)[0].n)}</div>
+    <div class="pstock">${d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})} ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}${x.label?' · '+esc(x.label):''}</div></div>
+    <div class="pstock" style="text-align:right">${esc(stockParts({stock:x.bal,units:p.units}))}</div>
+   </div>`;}).join(''):`<div class="empty">${esc(t('paGen'))}</div>`;
+  el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
+   <h3>${esc(p.name)}</h3>
+   <div class="pstock" style="margin-bottom:12px">${esc(t('stock'))} : ${esc(stockParts(p))}</div>
+   <div class="pstock" style="margin-bottom:4px;font-weight:700">${esc(t('mouvman'))}</div>
+   <div style="max-height:56vh;overflow:auto">${rows}</div>
+   <button class="btn ghost" type="button" data-act="closesheet" style="margin-top:8px">${esc(t('femen'))}</button></div></div>`;
  } else if(m.type==='restock'){
   const p=db.products.find(x=>x.id===m.id);const us=U(p);
   el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
@@ -361,9 +410,9 @@ function pay(mode){
 function finishSale(mode,cust,received){
  const items=state.cart.map(c=>({name:c.name,uname:c.uname||'',price:c.price,qty:c.qty,pid:c.pid,factor:c.factor||1}));
  const total=r2(items.reduce((s,i)=>s+i.price*i.qty,0));
- items.forEach(i=>{const p=db.products.find(x=>x.id===i.pid);if(p)p.stock=Math.max(0,p.stock-(i.factor||1)*i.qty);});
- if(mode==='credit'&&cust){const c=db.customers.find(x=>x.id===cust);if(c){c.debt=(c.debt||0)+total;}}
  const sale={id:uid(),ts:Date.now(),items,total,mode,received:r2(received||0),change:received?r2(received-total):0,cust:cust?((db.customers.find(x=>x.id===cust)||{}).name||''):''};
+ items.forEach(i=>addMove(i.pid,'out',-r2((i.factor||1)*i.qty),numStr(i.qty)+' '+i.uname,sale.id));
+ if(mode==='credit'&&cust){const c=db.customers.find(x=>x.id===cust);if(c){c.debt=(c.debt||0)+total;}}
  db.sales.push(sale);save();
  state.cart=[];state.lastSale=sale;state.modal=null;state.tab='jodi';render();
 }
@@ -398,6 +447,7 @@ document.addEventListener('click',e=>{
  if(a==='pay'){pay(b.dataset.mode);return;}
  if(a==='addunit'){addUnitRow('','','');return;}
  if(a==='delunit'){const r=b.closest('.urow');if(r)r.remove();return;}
+ if(a==='moves'){state.modal={type:'moves',id:b.dataset.id};render();return;}
  if(a==='restock'){state.modal={type:'restock',id:b.dataset.id};render();return;}
  if(a==='editprod'){state.modal={type:'editprod',id:b.dataset.id};render();return;}
  if(a==='delp'){if(!confirm(t('efaseQ')))return;db.products=db.products.filter(x=>x.id!==b.dataset.id);save();render();return;}
@@ -411,7 +461,7 @@ document.addEventListener('click',e=>{
    const l=document.createElement('a');l.href=u;l.download='ti-kes-'+new Date().toISOString().slice(0,10)+'.json';l.click();URL.revokeObjectURL(u);return;}
  if(a==='restore'){const inp=document.createElement('input');inp.type='file';inp.accept='application/json';
    inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();
-     r.onload=()=>{try{const d=JSON.parse(r.result);if(d&&d.products){db=d;save();render();}}catch(err){alert('Fichier invalide');}};r.readAsText(f);};
+     r.onload=()=>{try{const d=JSON.parse(r.result);if(d&&d.products){db=migrate(d);save();render();}}catch(err){alert('Fichier invalide');}};r.readAsText(f);};
    inp.click();return;}
 });
 document.addEventListener('input',e=>{
@@ -462,7 +512,9 @@ document.addEventListener('submit',e=>{
    const nm=d.get('name').trim();
    if(f.dataset.id){const p=db.products.find(x=>x.id===f.dataset.id);
      if(p){p.name=nm;p.units=units;save();render();return;}}
-   db.products.push({id:uid(),name:nm,stock:+(d.get('stock')||0),units});save();render();return;}
+   const np={id:uid(),name:nm,stock:0,units};db.products.push(np);
+   const st=Math.max(0,+(d.get('stock')||0));if(st>0)addMove(np.id,'in',st,t('kantiteDebaz'),'');
+   save();render();return;}
  if(f.dataset.form==='qty'){
    const p=db.products.find(x=>x.id===f.dataset.id);if(!p){state.modal=null;render();return;}
    const ui=+f.dataset.u;const u=U(p)[ui]||U(p)[0];
@@ -482,7 +534,7 @@ document.addEventListener('submit',e=>{
      const sms=Math.max(2,Math.round(+(d.get('sms')||0)||Math.round(u.f/us[i-1].f)));
      fac=sms*us[i-1].f;
      u.f=fac;}
-   if(p&&u&&q>0){p.stock=(+p.stock||0)+q*fac;save();}
+   if(p&&u&&q>0){addMove(p.id,'in',q*fac,numStr(q)+' '+u.n,'');save();}
    state.modal=null;render();return;}
  if(f.dataset.form==='customer'){
    db.customers.push({id:uid(),name:d.get('name').trim(),phone:(d.get('phone')||'').trim(),debt:0});save();render();return;}
