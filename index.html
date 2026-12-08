@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='7.2';
+window.TIKES_VERSION='7.3';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -217,7 +217,7 @@ function viewVann(){
  const unitP=us.length?(+us[mu].p||0):0;
  const prix=(d.price!=null&&d.price!=='')?r2(+d.price):r2(q*unitP);
  const cart=state.cart.length?state.cart.map((c,i)=>`<div class="cartline">
-   <div><div style="font-weight:650">${esc(c.name)}${c.uname?' · '+esc(c.uname):''}</div><div class="pstock">${money(c.price)} / ${esc(c.uname||'')}</div></div>
+   <div><div style="font-weight:650">${esc(c.name)}${c.uname?' · '+esc(c.uname):''}</div><div class="pstock">${numStr(c.qty)} ${esc(c.uname||'')} × ${money(c.price)}</div></div>
    <div class="qty"><button class="qbtn" data-act="dec" data-i="${i}">−</button><input class="qin" data-qi="${i}" type="text" inputmode="decimal" value="${numStr(c.qty)}"><button class="qbtn" data-act="inc" data-i="${i}">+</button></div>
  </div>`).join(''):`<div class="empty">${esc(t('vid'))}</div>`;
  const total=r2(state.cart.reduce((s,c)=>s+c.price*c.qty,0));
@@ -238,7 +238,8 @@ function viewVann(){
    <button type="button" class="btn ghost" data-act="pick" data-k="mezi" style="margin:0;text-align:left" ${p?'':'disabled'}>${esc(t('mezi'))}<br><b>${us[mu]?esc(us[mu].n):'—'}</b></button>
    <button type="button" class="btn ghost" data-act="pick" data-k="pri" style="margin:0;text-align:left" ${p?'':'disabled'}>${esc(t('pri'))}<br><b>${money(prix)}</b></button>
   </div>
-  <div class="total" style="margin-top:10px"><span>${esc(t('total'))}</span><span id="dtot">${money(prix)}</span></div>
+  <div class="pstock" style="margin-top:9px;font-weight:650">${esc(numStr(q)+(us[mu]?' '+us[mu].n:''))}</div>
+  <div class="total" style="margin-top:4px"><span>${esc(t('total'))}</span><span id="dtot">${money(prix)}</span></div>
   <button type="button" class="btn primary" data-act="dadd" ${p?'':'disabled'}>${esc(t('ajoutePanye'))}</button>
  </div>`;
 }
@@ -425,7 +426,7 @@ function renderSheet(){
      ${list.length?list.map(x=>`<button type="button" class="btn ghost" data-act="dset" data-k="prod" data-v="${x.id}" style="margin:0 0 6px;text-align:left">${esc(x.name)}</button>`).join(''):`<div class="empty">${esc(t('vid'))}</div>`}`;
   } else if(m.kind==='qte'){
     title=t('kantiteSel');
-    const LQ=isMeas(p)?[0.25,0.5,0.75,1,1.5,2,3,5,10]:[1,2,3,5,10,20];
+    const LQ=isMeas(p)?[1,2,3,4,5,6,7,8,9,10,0.25,0.5,0.75,1.5]:[1,2,3,4,5,6,7,8,9,10];
     body=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${LQ.map(v=>`<button type="button" class="btn ghost" data-act="dset" data-k="qte" data-v="${v}" style="margin:0;padding:13px 0;font-size:17px">${lab(v)}</button>`).join('')}</div>
      <form data-form="dq" style="margin-top:10px"><label>${esc(t('otKantite'))}</label><input name="q" type="text" inputmode="decimal" placeholder="${esc(t('otKantitePh'))}"><button class="btn primary" type="submit">OK</button></form>`;
   } else if(m.kind==='mezi'){
@@ -433,7 +434,7 @@ function renderSheet(){
     body=us.map((u,i)=>`<button type="button" class="btn ghost" data-act="dset" data-k="mezi" data-v="${i}" style="margin:0 0 6px;text-align:left">${esc(u.n)} — <b>${money(u.p)}</b></button>`).join('');
   } else {
     title=t('pri');
-    body=`<form data-form="dpri"><label>${esc(t('priLot'))}</label><input name="price" type="text" inputmode="decimal" value="${esc(numStr(prix))}" autofocus><div class="pstock" style="margin-top:6px">${esc(numStr(q)+' × '+((us[mu]&&us[mu].n)||'')+' = '+money(r2(q*unitP)))}</div><button class="btn primary" type="submit">${esc(t('ok'))}</button></form>`;
+    body=`<form data-form="dpri"><label>${esc(t('priLot'))}</label><input name="price" type="text" inputmode="decimal" value="${esc(numStr(prix))}" autofocus><div class="pstock" style="margin-top:6px">${esc(numStr(q)+' '+((us[mu]&&us[mu].n)||'')+' = '+money(r2(q*unitP)))}</div><button class="btn primary" type="submit">${esc(t('ok'))}</button></form>`;
   }
   el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
    <h3>${esc(title)}</h3>${body}
