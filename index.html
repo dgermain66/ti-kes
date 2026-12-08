@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='7.0';
+window.TIKES_VERSION='7.1';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -387,9 +387,10 @@ function renderSheet(){
     <div class="two">
      <div><label>${esc(t('kantiteSel'))}</label>
       <select name="mq">${LQ.map(v=>`<option value="${v}"${Math.abs(v-mq)<1e-9?' selected':''}>${lab(v)}</option>`).join('')}</select></div>
-     ${meas?`<div><label>${esc(t('mezi'))}</label>
-      <select name="mu">${us.map((u,i)=>`<option value="${i}"${i===mb?' selected':''}>${esc(u.n)} — ${money(u.p)}</option>`).join('')}</select></div>`:''}
+     <div><label>${esc(t('mezi'))}</label>
+      <select name="mu">${us.map((u,i)=>`<option value="${i}"${i===mb?' selected':''}>${esc(u.n)} — ${money(u.p)}</option>`).join('')}</select></div>
     </div>
+    <div class="pstock" id="qsum" style="margin-top:6px;font-weight:650">${esc(numStr(q)+' × '+us[mb].n)}</div>
     <label>${esc(t('otKantite'))}</label>
     <input class="minp" name="q" type="text" inputmode="decimal" value="${m.q!=null&&+m.q>0?numStr(+m.q):''}" placeholder="${esc(t('otKantitePh'))}">
     <div class="total" style="margin-top:8px"><span>${esc(t('total'))}</span><span id="qtot">${money(tot)}</span></div>
@@ -532,6 +533,7 @@ document.addEventListener('input',e=>{
   state.modal.q=isFinite(v)?v:0;state.modal.over=null;
   const p=db.products.find(x=>x.id===state.modal.id);if(p){const us=U(p);const mb=Math.min(Math.max(0,+state.modal.mu||0),us.length-1);
    const qq=(+state.modal.q>0)?+state.modal.q:(+state.modal.mq||1);
+   const sm=document.getElementById('qsum');if(sm)sm.textContent=numStr(qq)+' × '+us[mb].n;
    const tot=qq*(+us[mb].p||0);
    const tt=document.getElementById('qtot');if(tt)tt.textContent=money(r2(tot));}
   return;}
@@ -550,7 +552,8 @@ document.addEventListener('change',e=>{
    const p=db.products.find(x=>x.id===state.modal.id);
    if(p){const us=U(p);const i=Math.min(Math.max(0,+state.modal.mu||0),us.length-1);
      const qq=(+state.modal.q>0)?+state.modal.q:(+state.modal.mq||1);
-     const tt=document.getElementById('qtot');if(tt)tt.textContent=money(r2(qq*(+us[i].p||0)));}
+     const tt=document.getElementById('qtot');if(tt)tt.textContent=money(r2(qq*(+us[i].p||0)));
+     const sm=document.getElementById('qsum');if(sm)sm.textContent=numStr(qq)+' × '+us[i].n;}
    return;}
  if(su.name!=='u')return;
  const fm=su.closest('form[data-form="restock"]');if(!fm)return;
