@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='6.4';
+window.TIKES_VERSION='6.5';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -366,59 +366,21 @@ function renderSheet(){
  } else if(m.type==='qty'){
   const p=db.products.find(x=>x.id===m.id);
   if(!p){state.modal=null;render();return;}
-  const us=U(p);const ui=Math.min(Math.max(0,+m.u||0),us.length-1);const u=us[ui];
-  const warn=!!m.over;
+  const us=U(p);const qs=m.qs||{};const warn=!!m.over;
+  const tot=us.reduce((a,u,i)=>a+(+qs[i]||0)*(+u.p||0),0);
   el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
    <h3>${esc(p.name)}</h3>
-   <div class="pstock" style="margin-bottom:6px">${esc(t('chwaziInite'))}</div>
-   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">${us.map((x,i)=>`<button type="button" class="btn ${i===ui?'primary':'ghost'}" data-act="qunit" data-u="${i}" style="flex:1 1 28%;min-width:86px;margin:0;padding:8px 4px;font-size:13px;line-height:1.25">${esc(x.n)}<br><b>${money(x.p)}</b></button>`).join('')}</div>
-   <form data-form="qty" data-id="${p.id}" data-u="${ui}">
-    <label>${esc(t('kantite'))} (${esc(u.n)})</label>
-    <div style="display:flex;gap:8px;align-items:center">
-     <button type="button" class="qbtn" data-act="qdec" style="width:48px;height:48px;font-size:24px;flex:none">−</button>
-     <input id="qinp" name="qty" type="text" inputmode="decimal" value="${numStr(m.q)}" style="text-align:center;font-size:24px;font-weight:800;margin:0">
-     <button type="button" class="qbtn" data-act="qinc" style="width:48px;height:48px;font-size:24px;flex:none">+</button>
-    </div>
-    <div class="pstock" id="qtytot" style="margin-top:8px;text-align:center">Total : <b>${money(r2(m.q*u.p))}</b></div>
-    ${warn?`<div class="note" style="color:var(--red);margin-top:10px">${esc(t('depase'))}</div>`:''}
+   <div class="pstock" style="margin-bottom:8px">${esc(t('chwaziKantite'))}</div>
+   <form data-form="qty" data-id="${p.id}">
+    ${us.map((u,i)=>`<div class="cartline" style="align-items:center">
+      <div><div style="font-weight:650">${esc(u.n)}</div><div class="pstock">${money(u.p)} / ${esc(u.n)}</div></div>
+      <div class="qty"><input class="minp" name="q${i}" data-u="${i}" type="text" inputmode="decimal" value="${qs[i]?numStr(qs[i]):''}" placeholder="0" style="width:74px;text-align:center;font-weight:700"></div>
+     </div>`).join('')}
+    <div class="total" style="margin-top:6px"><span>${esc(t('total'))}</span><span id="qtot">${money(r2(tot))}</span></div>
+    ${warn?`<div class="note" style="color:var(--red);margin-top:8px">${esc(t('depase'))}</div>`:''}
     <button class="btn primary" type="submit" style="margin-top:10px">${esc(warn?t('kontinye'):t('ajoutePanye'))}</button>
     <button class="btn ghost" type="button" data-act="closesheet">${esc(t('anile'))}</button>
    </form></div></div>`;
- } else if(m.type==='day'){
-  const day=+m.day;
-  const key=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);return d.getTime();};
-  const sales=db.sales.filter(s=>key(s.ts)===day).sort((a,b)=>b.ts-a.ts);
-  const pays=(db.payments||[]).filter(p=>key(p.ts)===day);
-  const cash=r2(sales.filter(x=>x.mode==='cash').reduce((a,b)=>a+(+b.total||0),0));
-  const cred=r2(sales.filter(x=>x.mode==='credit').reduce((a,b)=>a+(+b.total||0),0));
-  const paid=r2(pays.reduce((a,b)=>a+(+b.amount||0),0));
-  const rows=sales.map(x=>`<div class="cartline"><div><div style="font-weight:650">${money(x.total)} · ${esc(t(x.mode==='credit'?'kredi':'kach'))}${x.cust?' · '+esc(x.cust):''}</div><div class="pstock">${new Date(x.ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})} — ${x.items.map(i=>numStr(i.qty)+'× '+esc(i.name)+(i.uname?' '+esc(i.uname):'')).join(', ')}</div></div></div>`).join('')||`<div class="empty">${esc(t('paGen'))}</div>`;
-  const prow=pays.map(p=>`<div class="cartline"><div><div style="font-weight:650;color:var(--green)">+${money(p.amount)}</div><div class="pstock">${new Date(p.ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})} · ${esc(p.name||'')}</div></div></div>`).join('');
-  el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
-   <h3>${new Date(day).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h3>
-   <div class="two" style="margin-bottom:10px"><div class="stat"><div class="k">${esc(t('kach'))}</div><div class="v">${money(cash)}</div></div>
-   <div class="stat"><div class="k">${esc(t('kredi'))}</div><div class="v">${money(cred)}</div></div></div>
-   ${paid?`<div class="pstock" style="margin-bottom:8px">${esc(t('pemanDet'))} : <b>${money(paid)}</b></div>`:''}
-   <div style="max-height:46vh;overflow:auto">${rows}${prow}</div>
-   <div class="pstock" style="margin:8px 0;text-align:center">${esc(t('lektiSel'))}</div>
-   <button class="btn ghost" type="button" data-act="closesheet">${esc(t('femen'))}</button></div></div>`;
- } else if(m.type==='moves'){
-  const p=db.products.find(x=>x.id===m.id);
-  if(!p){state.modal=null;render();return;}
-  const ms=db.moves.filter(x=>x.pid===p.id).slice(-30).reverse();
-  const rows=ms.length?ms.map(x=>{
-   const d=new Date(x.ts);
-   return `<div class="cartline" style="align-items:center">
-    <div><div style="font-weight:700;color:${x.qty<0?'var(--red)':'var(--green)'}">${x.qty>0?'+':''}${numStr(x.qty)} ${esc(U(p)[0].n)}</div>
-    <div class="pstock">${d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})} ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}${x.label?' · '+esc(x.label):''}</div></div>
-    <div class="pstock" style="text-align:right">${esc(stockParts({stock:x.bal,units:p.units}))}</div>
-   </div>`;}).join(''):`<div class="empty">${esc(t('paGen'))}</div>`;
-  el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
-   <h3>${esc(p.name)}</h3>
-   <div class="pstock" style="margin-bottom:12px">${esc(t('stock'))} : ${esc(stockParts(p))}</div>
-   <div class="pstock" style="margin-bottom:4px;font-weight:700">${esc(t('mouvman'))}</div>
-   <div style="max-height:56vh;overflow:auto">${rows}</div>
-   <button class="btn ghost" type="button" data-act="closesheet" style="margin-top:8px">${esc(t('femen'))}</button></div></div>`;
  } else if(m.type==='restock'){
   const p=db.products.find(x=>x.id===m.id);const us=U(p);
   el.innerHTML=`<div class="sheet" data-act="closesheet"><div class="inner" data-stop="1">
@@ -484,23 +446,9 @@ document.addEventListener('click',e=>{
  if(a==='add'){const p=db.products.find(x=>x.id===b.dataset.id);if(!p)return;
    state.confirmSale=null;
    const ui=Math.max(0,+(b.dataset.u||0)),u=U(p)[ui];if(!u)return;
-   const c=state.cart.find(x=>x.pid===p.id&&x.uidx===ui);
-   state.modal={type:'qty',id:p.id,u:ui,q:c?c.qty:1,over:null};render();
-   const inp=document.getElementById('qinp');if(inp){inp.focus();inp.select();}
-   return;}
- if(a==='qunit'){if(!state.modal||state.modal.type!=='qty')return;
-   const inp=document.getElementById('qinp');
-   if(inp){const v=parseNum(inp.value);if(isFinite(v)&&v>0)state.modal.q=v;}
-   state.modal.u=+b.dataset.u;state.modal.over=null;render();
-   const inp2=document.getElementById('qinp');if(inp2){inp2.focus();inp2.select();}
-   return;}
- if(a==='qinc'||a==='qdec'){const inp=document.getElementById('qinp');if(!inp)return;
-   const v=parseNum(inp.value);const n=(isFinite(v)?v:0)+(a==='qinc'?1:-1);
-   inp.value=numStr(Math.max(0,n));
-   if(state.modal&&state.modal.type==='qty'){state.modal.over=null;state.modal.q=Math.max(0,n);
-     const tt=inp.closest('form').querySelector('.pstock b');
-     const p2=db.products.find(x=>x.id===state.modal.id);
-     if(tt&&p2){const u2=U(p2)[+state.modal.u]||U(p2)[0];tt.textContent=money(r2(Math.max(0,n)*u2.p));}}
+   state.modal={type:'qty',id:p.id,u:ui,qs:{[ui]:1},over:null};render();
+   const inp=document.querySelector('.minp[data-u="'+ui+'"]');
+   if(inp){inp.focus();inp.select();}
    return;}
  if(a==='inc'||a==='dec'){const i=+b.dataset.i;const c=state.cart[i];if(!c)return;
    c.qty=r2(c.qty+(a==='inc'?1:-1));if(c.qty<=0)state.cart.splice(i,1);render();return;}
@@ -547,10 +495,12 @@ document.addEventListener('input',e=>{
  el.style.color=c<0?'var(--red)':'var(--green)';
 });
 document.addEventListener('input',e=>{
- if(e.target&&e.target.id==='qinp'&&state.modal&&state.modal.type==='qty'){
-  const v=parseNum(e.target.value);if(isFinite(v))state.modal.q=v;
-  const p=db.products.find(x=>x.id===state.modal.id);const u=p?(U(p)[+state.modal.u]||U(p)[0]):null;
-  const tt=document.querySelector('#qtytot b');if(tt&&u)tt.textContent=money(r2((isFinite(v)?v:0)*u.p));
+ if(e.target&&e.target.classList&&e.target.classList.contains('minp')&&state.modal&&state.modal.type==='qty'){
+  const i=+e.target.dataset.u;const v=parseNum(e.target.value);
+  state.modal.qs=state.modal.qs||{};state.modal.qs[i]=isFinite(v)?v:0;state.modal.over=null;
+  const p=db.products.find(x=>x.id===state.modal.id);if(p){const us=U(p);
+   const tot=us.reduce((a,u,k)=>a+(+state.modal.qs[k]||0)*(+u.p||0),0);
+   const tt=document.getElementById('qtot');if(tt)tt.textContent=money(r2(tot));}
   return;}
  if(e.target&&e.target.id==='qsearch'){state.qv=e.target.value;filterList('data-pname',state.qv);return;}
  if(e.target&&e.target.id==='ssearch'){state.qs=e.target.value;filterList('data-sname',state.qs);return;}
@@ -592,14 +542,18 @@ document.addEventListener('submit',e=>{
    save();render();return;}
  if(f.dataset.form==='qty'){
    const p=db.products.find(x=>x.id===f.dataset.id);if(!p){state.modal=null;render();return;}
-   const ui=+f.dataset.u;const u=U(p)[ui]||U(p)[0];
-   const q=parseNum(d.get('qty'));
-   if(!isFinite(q)||q<=0){alert(t('kantite'));return;}
-   const need=r2(q*(u.f||1));
+   const us=U(p);
+   const qs=us.map((u,i)=>Math.max(0,parseNum(d.get('q'+i)||'0')||0));
+   const any=qs.map((q,i)=>({q,i})).filter(x=>x.q>0);
+   if(!any.length){alert(t('kantite'));return;}
+   const need=r2(any.reduce((a,x)=>a+x.q*(us[x.i].f||1),0));
    if(need>(+p.stock||0)+0.000001 && !(state.modal&&state.modal.over)){
-     state.modal={type:'qty',id:p.id,u:ui,q:q,over:need};render();return;}
-   const c=state.cart.find(x=>x.pid===p.id&&x.uidx===ui);
-   if(c)c.qty=q;else state.cart.push({pid:p.id,uidx:ui,name:p.name,uname:u.n,price:u.p,factor:u.f,qty:q});
+     const qso={};any.forEach(x=>qso[x.i]=x.q);
+     state.modal={type:'qty',id:p.id,qs:qso,over:need};render();return;}
+   any.forEach(x=>{const u=us[x.i];
+     const c=state.cart.find(z=>z.pid===p.id&&z.uidx===x.i);
+     if(c)c.qty=r2(c.qty+x.q);
+     else state.cart.push({pid:p.id,uidx:x.i,name:p.name,uname:u.n,price:u.p,factor:u.f,qty:x.q});});
    state.modal=null;render();return;}
  if(f.dataset.form==='restock'){
    const p=db.products.find(x=>x.id===f.dataset.id);const us=U(p);const i=+(d.get('u')||0);const u=us[i];
