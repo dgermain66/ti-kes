@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='6.2';
+window.TIKES_VERSION='6.3';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -500,7 +500,7 @@ document.addEventListener('click',e=>{
      const r=new FileReader();
      r.onerror=()=>{alert(t('fichieEnvalid'));clean();};
      r.onload=()=>{try{const d=JSON.parse(String(r.result||''));
-       if(d&&d.products){snapshot('avant restorasyon');db=migrate(d);save();state.cart=[];state.modal=null;state.confirmSale=null;state.tab='vann';render();alert(t('doneChaje'));}
+       if(d&&d.products){if(!confirm(t('retabliQ'))){clean();return;}snapshot('avant restorasyon');db=migrate(d);save();state.cart=[];state.modal=null;state.confirmSale=null;state.tab='vann';render();alert(t('doneChaje'));}
        else alert(t('fichieEnvalid'));}catch(err){alert(t('fichieEnvalid'));}clean();};
      try{r.readAsText(f,'utf-8');}catch(e){alert(t('fichieEnvalid'));clean();}};
    document.body.appendChild(inp);inp.click();return;}
