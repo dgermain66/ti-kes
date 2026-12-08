@@ -77,7 +77,7 @@ a[href^="https://www.netlify.com"],.netlify-badge,[data-netlify-badge]{display:n
 <div id="sheet"></div>
 <script>
 const KEY='tikes_v1';
-window.TIKES_VERSION='6.7';
+window.TIKES_VERSION='6.8';
 const T={
  kr:{
   vann:'Vann',stock:'Stock',kliyan:'Kliyan',jodi:'Jodi a',
@@ -255,7 +255,7 @@ function viewStock(){
  <div class="card" style="padding:6px 8px;margin-bottom:9px"><input id="ssearch" type="search" placeholder="${esc(t('cheche'))}" value="${esc(state.qs||'')}" style="margin:0;border:0;background:transparent"></div>
  ${alert}${list}
  <h2>${esc(t('ajoutePwodwi'))}</h2><div class="card">
-  <datalist id="uniteLis"><option>gode</option><option>mamit</option><option>sak</option><option>liv</option><option>ons</option><option>gloss</option><option>demi gloss</option><option>coca</option><option>demi quart</option><option>quart</option><option>demi galon</option><option>galon</option><option>gallon</option><option>lit</option><option>kg</option><option>gram</option><option>boutèy</option><option>kès</option><option>pakè</option><option>douzèn</option></datalist>
+  <datalist id="uniteLis"><option>gode</option><option>demi gode</option><option>mamit</option><option>sak</option><option>liv</option><option>ons</option><option>gloss</option><option>demi gloss</option><option>coca</option><option>demi quart</option><option>quart</option><option>demi galon</option><option>galon</option><option>gallon</option><option>lit</option><option>kg</option><option>gram</option><option>boutèy</option><option>kès</option><option>pakè</option><option>douzèn</option></datalist>
   ${productForm(null)}</div>`;
 }
 function productForm(p){
@@ -380,7 +380,7 @@ function renderSheet(){
       <div><div style="font-weight:650">${esc(u.n)}</div><div class="pstock">${money(u.p)} / ${esc(u.n)}</div></div>
       <div class="qty"><input class="minp" name="q${i}" data-u="${i}" type="text" inputmode="decimal" value="${qs[i]?numStr(qs[i]):''}" placeholder="0" style="width:74px;text-align:center;font-weight:700"></div>
      </div>
-     <div style="display:flex;gap:4px;margin:0 0 9px">${[0.25,0.5,0.75,1,2,5].map(v=>`<button type="button" class="btn ghost" data-act="qfrac" data-u="${i}" data-v="${v}" style="flex:1;margin:0;padding:5px 0;font-size:12px;min-width:0">${v===0.25?'¼':v===0.5?'½':v===0.75?'¾':v}</button>`).join('')}</div>`).join('')}
+     <div style="display:flex;gap:4px;margin:0 0 9px">${(us.length>1?(i===0?[0.25,0.5,0.75,1,2,5]:[0.5,1,2,3,5]):[1,2,3,5,10]).map(v=>`<button type="button" class="btn ghost" data-act="qfrac" data-u="${i}" data-v="${v}" style="flex:1;margin:0;padding:5px 0;font-size:12px;min-width:0">${v===0.25?'¼':v===0.5?'½':v===0.75?'¾':v}</button>`).join('')}</div>`).join('')}
     <div class="total" style="margin-top:6px"><span>${esc(t('total'))}</span><span id="qtot">${money(r2(tot))}</span></div>
     ${warn?`<div class="note" style="color:var(--red);margin-top:8px">${esc(t('depase'))}</div>`:''}
     <button class="btn primary" type="submit" style="margin-top:10px">${esc(warn?t('kontinye'):t('ajoutePanye'))}</button>
